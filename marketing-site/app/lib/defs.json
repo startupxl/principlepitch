@@ -43,7 +43,7 @@
     "sub": [
      "textarea",
      "Sub-headline",
-     "Turn the mess in your head into a structure people say yes to. Pick from 72+ proven frameworks, and let a built-in coach walk you through each one."
+     "Turn the mess in your head into a structure people say yes to. Pick from 72+ proven frameworks, each with a step-by-step guide. On Pro and Team, an AI coach walks you through every field."
     ],
     "cta_label": [
      "text",
@@ -80,7 +80,7 @@
        "text": "Free plan, no card needed"
       },
       {
-       "text": "The coach explains every field"
+       "text": "AI coach on Pro and Team"
       },
       {
        "text": "Your data never trains AI"
@@ -314,12 +314,12 @@
     "badge": [
      "text",
      "Badge",
-     "AI coach"
+     "AI coach · Pro and Team"
     ],
     "intro_line": [
      "text",
      "Intro line",
-     "That's why every framework in Principle Pitch comes with a coach."
+     "That's why every framework on Pro and Team comes with a coach."
     ],
     "headline": [
      "text",
@@ -329,7 +329,7 @@
     "sub": [
      "textarea",
      "Sub",
-     "Every framework in Principle Pitch now comes with an embedded AI coach. Ask it what a framework is, why it fits your situation, or what to write in a field you're stuck on — it explains in plain English and walks you through it, live."
+     "On Pro and Team plans, every framework in Principle Pitch comes with an embedded AI coach. Ask it what a framework is, why it fits your situation, or what to write in a field you're stuck on — it explains in plain English and walks you through it, live."
     ],
     "points": [
      "textarea",
@@ -339,12 +339,12 @@
     "cta_label": [
      "text",
      "CTA label",
-     "Try the coach free"
+     "Get the coach with Pro"
     ],
     "cta_url": [
      "url",
      "CTA URL",
-     "https://app.principlepitch.com/signup"
+     "https://app.principlepitch.com/signup?plan=pro"
     ],
     "chat": [
      "repeater",
@@ -417,7 +417,7 @@
       },
       {
        "title": "Fill in guided, structured prompts",
-       "body": "Every tool has manual, editable fields, a \"how to fill this out\" guide, and an AI coach on standby if you get stuck or want it explained differently — you stay in the driver's seat, it just makes sure you're never lost."
+       "body": "Every tool has manual, editable fields, a \"how to fill this out\" guide, and, on Pro and Team, an AI coach on standby if you get stuck or want it explained differently — you stay in the driver's seat, it just makes sure you're never lost."
       },
       {
        "title": "Walk away with a decision-ready document",
@@ -581,7 +581,7 @@
     "sub": [
      "textarea",
      "Sub",
-     "No credit card required to start. Cancel anytime. Every plan includes the full deterministic scoring engine — AI-assist allowances scale with the tier."
+     "No credit card required to start. Cancel anytime. Every plan includes the full deterministic scoring engine. AI features — the coach and AI-assist actions — come with Pro and Team, with allowances that scale with the tier."
     ],
     "label_monthly": [
      "text",
@@ -655,7 +655,7 @@
        "price": "$0",
        "unit": "/ forever",
        "featured": "",
-       "features": "Access to 10 starter frameworks\n3 active workspaces\nSituational recommendations\nGuided how-to content\n20 AI-assist actions / month",
+       "features": "Access to 10 starter frameworks\n3 active workspaces\nSituational recommendations\nGuided how-to content",
        "cta_label": "Start Free",
        "cta_url": "https://app.principlepitch.com/signup?plan=free",
        "price_annual": "",
@@ -667,7 +667,7 @@
        "price": "$19",
        "unit": "/ month",
        "featured": "1",
-       "features": "Full library — all 72+ frameworks\nUnlimited workspaces\nVersion history & document export\nPriority support\n150 AI-assist actions / month",
+       "features": "Full library — all 72+ frameworks\nUnlimited workspaces\nVersion history & document export\nPriority support\nAI coach in every framework + 150 AI-assist actions / month",
        "cta_label": "Upgrade to Pro",
        "cta_url": "https://app.principlepitch.com/signup?plan=pro",
        "price_annual": "",
@@ -679,7 +679,7 @@
        "price": "$39",
        "unit": "/ user / month",
        "featured": "",
-       "features": "Everything in Pro, for every seat\nShared team workspaces\nRACI & capacity tools built for teams\nAdmin controls & centralized billing\n400 AI-assist actions / user / month",
+       "features": "Everything in Pro, for every seat\nShared team workspaces\nRACI & capacity tools built for teams\nAdmin controls & centralized billing\nAI coach + 400 AI-assist actions / user / month",
        "cta_label": "Get Team Plan",
        "cta_url": "https://app.principlepitch.com/signup?plan=team",
        "price_annual": "",
@@ -745,11 +745,11 @@
      [
       {
        "q": "Is the content AI-generated?",
-       "a": "The core of every framework — health scores, forecasts, quadrant classifications, and recommendations — is computed directly from the data you enter using deterministic logic, never guessed by an AI. Every plan also includes optional AI-assist features (draft starter content, a chat assistant, narrative generation, and smarter recommendations) that you can use or ignore — anything AI-generated is clearly labeled as a starting point for you to edit, not a final answer."
+       "a": "The core of every framework — health scores, forecasts, quadrant classifications, and recommendations — is computed directly from the data you enter using deterministic logic, never guessed by an AI. Pro and Team plans add optional AI-assist features (draft starter content, a chat assistant, narrative generation, and smarter recommendations) that you can use or ignore — anything AI-generated is clearly labeled as a starting point for you to edit, not a final answer."
       },
       {
        "q": "What counts as an \"AI-assist action\"?",
-       "a": "One AI-assist action is one use of an AI-assist feature — generating a starter draft, one message to the chat assistant, one narrative/pitch generation, or one AI-powered recommendation. Your plan's monthly allowance resets each billing cycle, and you can buy add-on packs if you need more."
+       "a": "One AI-assist action is one use of an AI-assist feature — generating a starter draft, one message to the chat assistant, one narrative/pitch generation, or one AI-powered recommendation. AI-assist actions come with Pro and Team (the Free plan has no AI features). Your plan's monthly allowance resets each billing cycle, and you can buy add-on packs if you need more."
       },
       {
        "q": "I don't know which framework to use — how do I choose?",
@@ -769,11 +769,11 @@
       },
       {
        "q": "Do I need to be a strategy expert to use this?",
-       "a": "No. Every framework is built as a guided workspace with prompts, examples, and explanations — designed for first-time users as much as seasoned consultants. If you get stuck, the AI coach is there to explain the framework in plain English and walk you through it."
+       "a": "No. Every framework is built as a guided workspace with prompts, examples, and explanations — designed for first-time users as much as seasoned consultants. If you get stuck, every framework has a built-in guide, and on Pro and Team the AI coach is there to explain the framework in plain English and walk you through it."
       },
       {
        "q": "I've genuinely never heard of half these frameworks — is that a problem?",
-       "a": "That's exactly who the AI coach is built for. Ask it \"what is this and why would I use it\" on any of the 72+ frameworks and it'll explain it in plain language, then guide you field by field. Most people learn a new framework faster by using it once with the coach than by reading about it first."
+       "a": "Every framework has a built-in guide on any plan, and that's exactly who the AI coach on Pro and Team is built for. Ask it \"what is this and why would I use it\" on any of the 72+ frameworks and it'll explain it in plain language, then guide you field by field. Most people learn a new framework faster by using it once with the coach than by reading about it first."
       }
      ]
     ]
@@ -795,7 +795,7 @@
     "sub": [
      "textarea",
      "Sub",
-     "72+ proven frameworks and a coach that walks you through each one. Free to start."
+     "72+ proven frameworks, free to start. Upgrade to Pro for an AI coach that walks you through each one."
     ],
     "cta_label": [
      "text",

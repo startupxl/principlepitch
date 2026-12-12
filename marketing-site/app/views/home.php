@@ -10,7 +10,7 @@ $faq_items = $S['faq'][1] ? array_values(array_filter($S['faq'][0]['items'] ?? [
 $faq_ld = $faq_items ? ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']]], $faq_items)] : null;
 
 $page_title = 'Principle Pitch: 72+ frameworks with an AI coach';
-$page_desc = 'Turn messy notes into a decision people say yes to. 72+ proven frameworks for strategy, pitches and plans, each with an AI coach. Free to start.';
+$page_desc = 'Turn messy notes into a decision people say yes to. 72+ proven frameworks for strategy, pitches and plans. Free to start; AI coach on Pro and Team.';
 $extra_css = ['assets/css/home.css'];
 $extra_js = ['assets/js/home.js'];
 $offers_ld = [];

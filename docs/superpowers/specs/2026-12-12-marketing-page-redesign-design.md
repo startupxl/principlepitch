@@ -170,7 +170,7 @@ The v2 draft's `app/lib/defs.json` is the canonical source for every v2 claim:
 
 - 72+ frameworks, 13 categories with their counts
 - the 14 named example frameworks
-- plan features and AI-assist allowances (Free includes 20 AI-assist actions a month, so "AI coach in every framework" next to "Start free" holds)
+- plan features and AI-assist allowances. **Changed 2026-12-12 (owner decision): AI is paid-only.** The Free plan has no AI coach and no AI-assist actions; the coach and allowances come with Pro (150/month) and Team (400/user/month). Copy that implied free AI ("Try the coach free", "20 AI-assist actions / month" on Free, "Every plan also includes optional AI-assist features") was rewritten, and `tests/PaidAiCopyTest.php` guards it.
 - add-on packs and the FAQ answers
 
 The picker and the ticker use only framework names that appear in the draft or in the current app (Pyramid·SCQA, SWOT, 5 Whys, RICE). No new framework names are invented. *(Builder's call.)*
