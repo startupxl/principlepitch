@@ -36,7 +36,7 @@ $nav = [['#frameworks','Frameworks'],['#coach','AI Coach'],['#how','How It Works
 <link rel="stylesheet" href="<?= asset('assets/css/site.css') ?>">
 <?php foreach (($extra_css ?? []) as $css): ?><link rel="stylesheet" href="<?= asset($css) ?>">
 <?php endforeach; ?>
-<script type="application/ld+json" nonce="<?= nonce() ?>"><?= json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+<script type="application/ld+json" nonce="<?= nonce() ?>"><?= json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 </head>
 <body class="js-off">
 <div class="progress" aria-hidden="true"></div>
@@ -45,6 +45,7 @@ $nav = [['#frameworks','Frameworks'],['#coach','AI Coach'],['#how','How It Works
   <a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 4 9v8c0 6 5 10 12 12 7-2 12-6 12-12V9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 9v14M10 14h12M12 19h8" stroke="#444CE7" stroke-width="1.6"/></svg><span>Principle<em>Pitch</em></span><span class="sr-only"> home</span></a>
   <nav class="nav-links" aria-label="Primary" id="navlinks">
     <?php foreach ($nav as [$href, $label]): ?><a href="/<?= h($href) ?>"><?= h($label) ?></a><?php endforeach; ?>
+    <a class="nav-login" href="https://app.principlepitch.com/login">Log in</a>
   </nav>
   <div class="nav-cta"><a class="link" href="https://app.principlepitch.com/login">Log in</a><a class="btn btn--sm" href="https://app.principlepitch.com/signup" data-track="cta_nav">Start free</a></div>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span></button>

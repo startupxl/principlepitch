@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var d = document, w = window;
+  d.documentElement.classList.add('js-home');   /* home start states (home.css) only apply once this file runs */
   var reduce = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in w;
 
@@ -59,12 +60,14 @@
       });
       if (focus) chip.focus();
       var first = {};
-      if (!reduce) cards.forEach(function (c, i) { var r = c.getBoundingClientRect(); first[i] = [r.left, r.top]; });
+      if (!reduce) cards.forEach(function (c, i) { var r = c.getBoundingClientRect(); first[i] = [r.left, r.top, r.width]; });
       var match = function (c) { return (' ' + c.getAttribute('data-groups') + ' ').indexOf(' ' + g + ' ') > -1; };
       cards.slice().sort(function (a, b) { return (match(b) - match(a)) || (cards.indexOf(a) - cards.indexOf(b)); })
         .forEach(function (c) { grid.appendChild(c); c.classList.toggle('is-match', match(c)); c.classList.toggle('is-dim', !match(c)); });
       if (!reduce && grid.animate) cards.forEach(function (c, i) {
         var r = c.getBoundingClientRect(), dx = first[i][0] - r.left, dy = first[i][1] - r.top;
+        if (!r.width) return;   // now hidden (phones): nothing to animate
+        if (!first[i][2]) { c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' }); return; }   // was display:none (phones): fade in, don't fly in from 0,0
         if (dx || dy) c.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.6,0,.2,1)' });
       });
       if (announce && live) live.textContent = chip.textContent + ': ' + chip.getAttribute('data-names');
@@ -141,8 +144,11 @@
     btns.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-billing') === 'annual'); }); });
   }
 
-  initDemo();
-  initPicker();
-  initChat();
-  initPricing();
+  /* One failing section must not leave another stuck in its hidden start state. */
+  function safe(fn, fallback) { try { fn(); } catch (e) { try { fallback(); } catch (e2) {} if (w.console) console.error(e); } }
+  function show(sel, cls) { var el = d.querySelector(sel); if (el) el.classList.add(cls); }
+  safe(initDemo, function () { show('#demo', 'is-playing'); });
+  safe(initPicker, function () {});
+  safe(initChat, function () { show('[data-chat]', 'is-done'); });
+  safe(initPricing, function () {});
 })();

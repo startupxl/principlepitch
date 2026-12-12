@@ -94,12 +94,15 @@ function csrf_check(): void {
 
 /* ---------- headers ---------- */
 function nonce(): string { static $n = null; return $n ??= base64_encode(random_bytes(16)); }
+/** Content-Security-Policy. Analytics hosts cover GA4 (incl. regional collection endpoints) and Clarity's loader + collector. */
+function csp(string $n): string {
+    $ga = 'https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com';
+    return "default-src 'self'; script-src 'self' 'nonce-$n' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; "
+         . "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: $ga https://*.clarity.ms https://c.bing.com; font-src 'self'; "
+         . "connect-src 'self' $ga https://*.clarity.ms https://c.bing.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'";
+}
 function send_headers(bool $admin = false): void {
-    $n = nonce();
-    $csp = "default-src 'self'; script-src 'self' 'nonce-$n' https://www.googletagmanager.com https://www.clarity.ms; "
-         . "style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.google-analytics.com; font-src 'self'; "
-         . "connect-src 'self' https://www.google-analytics.com https://*.clarity.ms; frame-ancestors 'self'; base-uri 'self'; form-action 'self'";
-    header("Content-Security-Policy: $csp");
+    header('Content-Security-Policy: ' . csp(nonce()));
     header('X-Content-Type-Options: nosniff');
     header('X-Frame-Options: SAMEORIGIN');
     header('Referrer-Policy: strict-origin-when-cross-origin');

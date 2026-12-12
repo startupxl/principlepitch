@@ -1,4 +1,5 @@
 Options -Indexes
+DirectoryIndex index.php
 RewriteEngine On
 # force https + single host (enable once SSL is on)
 RewriteCond %{HTTPS} !=on
@@ -24,4 +25,5 @@ ExpiresByType text/css "access plus 1 year"
 ExpiresByType application/javascript "access plus 1 year"
 ExpiresByType image/webp "access plus 1 year"
 ExpiresByType image/svg+xml "access plus 1 year"
+ExpiresByType image/png "access plus 1 month"
 </IfModule>

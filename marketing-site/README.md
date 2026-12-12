@@ -17,8 +17,10 @@ It writes `Claude outputs/principlepitch-com-YYYY-MM-DD.zip` and refuses to run 
 ## First install on Hostinger
 
 1. hPanel → Databases → MySQL: create a database and a user with full rights on it. Note the host, name, user and password.
-2. hPanel → File Manager → `public_html`: upload the zip and extract it there (so `index.php` sits directly in `public_html`).
-3. Visit `https://principlepitch.com/install.php`, enter the database details and create your admin account.
+2. hPanel → File Manager → `public_html`: **delete the old static site first** (the old `index.html` and its asset files), so the
+   old page and its outdated claims aren't left reachable. Then upload the zip and extract it there (so `index.php` sits directly in `public_html`).
+3. **Straight away**, visit `https://principlepitch.com/install.php`, enter the database details and create your admin account.
+   Until you do, anyone who finds the installer could run it, so don't leave a gap between extracting and installing.
    The installer writes `app/config.php` and locks itself; it can't be run again.
 4. Log in at `https://principlepitch.com/admin/`.
 5. Account → turn on two-factor authentication.
@@ -45,6 +47,9 @@ Things to know:
 1. Build a new zip (above).
 2. Upload and extract it over `public_html`, overwriting files.
 3. **Never delete** `app/config.php`, `app/storage/` or `uploads/`. The zip has no `config.php` and only empty placeholder files in the other two, so extracting over the site keeps your data; just don't delete `public_html` first.
+
+The zip also contains `.htaccess` and `install.php`. Overwriting `.htaccess` is expected (it's part of the code; don't hand-edit it on the server).
+`install.php` comes back with every update but stays locked after the first install; you can delete it again afterwards.
 
 Content you edited in the admin lives in the database and is not touched by code updates.
 

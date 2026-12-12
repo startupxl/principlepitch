@@ -34,12 +34,15 @@
     var sibs = el.parentElement ? [].filter.call(el.parentElement.children, function (c) { return c.classList.contains('reveal'); }) : [];
     el.style.setProperty('--d', Math.min(Math.max(sibs.indexOf(el), 0), 6) * 0.07 + 's');
   });
-  if (hasIO && !reduce) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else reveals.forEach(function (el) { el.classList.add('in'); });
+  function revealAll() { reveals.forEach(function (el) { el.classList.add('in'); }); }
+  try {
+    if (hasIO && !reduce) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+      reveals.forEach(function (el) { io.observe(el); });
+    } else revealAll();
+  } catch (e) { revealAll(); }   // never leave content hidden because an observer failed
 
   /* ---------- count-up: "72+", "13", "5 min" count from 0 once ---------- */
   function countUp(el, dur) {
@@ -56,20 +59,24 @@
   }
   w.PP = w.PP || {};
   w.PP.countUp = countUp;
-  if (hasIO && !reduce) {
-    var co = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { co.unobserve(e.target); countUp(e.target, 1300); } });
-    }, { threshold: 0.6 });
-    d.querySelectorAll('[data-count]').forEach(function (el) { co.observe(el); });
-  }
+  try {
+    if (hasIO && !reduce) {
+      var co = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { co.unobserve(e.target); countUp(e.target, 1300); } });
+      }, { threshold: 0.6 });
+      d.querySelectorAll('[data-count]').forEach(function (el) { co.observe(el); });
+    }
+  } catch (e) {}   // optional polish: a failure here must not stop consent/analytics below
 
   /* ---------- pause CSS loops while off screen ---------- */
-  if (hasIO) {
-    var lo = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { e.target.classList.toggle('is-offscreen', !e.isIntersecting); });
-    }, { rootMargin: '80px 0px' });
-    d.querySelectorAll('[data-loop]').forEach(function (el) { lo.observe(el); });
-  }
+  try {
+    if (hasIO) {
+      var lo = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { e.target.classList.toggle('is-offscreen', !e.isIntersecting); });
+      }, { rootMargin: '80px 0px' });
+      d.querySelectorAll('[data-loop]').forEach(function (el) { lo.observe(el); });
+    }
+  } catch (e) {}   // optional polish: a failure here must not stop consent/analytics below
 
   /* ---------- tilt + magnetic (fine pointers only) ---------- */
   if (!reduce && canHover) {
