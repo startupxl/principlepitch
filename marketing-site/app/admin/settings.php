@@ -7,7 +7,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$errors) {
         $changed = [];
         foreach ($clean as $k => $v) {
-            if (json_encode(setting($k)) !== json_encode($v)) $changed[] = $k;
+            if (json_encode(setting($k) === '' ? null : setting($k)) !== json_encode($v)) $changed[] = $k;
             set_setting($k, $v);
         }
         audit($changed ? 'settings saved: ' . implode(', ', $changed) : 'settings saved (no changes)');
