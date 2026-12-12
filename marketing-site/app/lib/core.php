@@ -58,6 +58,7 @@ function q(string $sql, array $p = []): PDOStatement { $s = db()->prepare($sql);
 
 /* ---------- settings ---------- */
 function setting(string $k, $default = null) {
+    if (isset($GLOBALS['PP_TEST_SETTINGS'])) return $GLOBALS['PP_TEST_SETTINGS'][$k] ?? $default;   // test hook: no DB
     static $all = null;
     if ($all === null) {
         $all = [];
@@ -65,7 +66,9 @@ function setting(string $k, $default = null) {
     }
     return $all[$k] ?? $default;
 }
+/** Save a setting. null or '' deletes the row, so setting() falls back to its default. */
 function set_setting(string $k, $v): void {
+    if ($v === null || $v === '' || $v === []) { q('DELETE FROM settings WHERE k=?', [$k]); return; }
     q('REPLACE INTO settings (k,v) VALUES (?,?)', [$k, json_encode($v, JSON_UNESCAPED_UNICODE)]);
 }
 
@@ -151,7 +154,7 @@ function md(string $s): string {
     $s = preg_replace('/^## (.+)$/m', '<h2>$1</h2>', $s);
     $s = preg_replace('/\*\*(.+?)\*\*/s', '<strong>$1</strong>', $s);
     $s = preg_replace('/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/s', '<em>$1</em>', $s);
-    $s = preg_replace_callback('/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\/[^\s)]*)\)/', fn($m) => '<a href="' . $m[2] . '">' . $m[1] . '</a>', $s);
+    $s = preg_replace_callback('/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+|\/[^\s)]*)\)/', fn($m) => '<a href="' . $m[2] . '">' . $m[1] . '</a>', $s);
     $s = preg_replace('/^&gt; (.+)$/m', '<blockquote>$1</blockquote>', $s);
     $s = preg_replace('/(^- .+(\n|$))+/m', "<ul>$0</ul>", $s);
     $s = preg_replace('/^- (.+)$/m', '<li>$1</li>', $s);

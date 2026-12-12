@@ -13,9 +13,10 @@ test('css hidden states scoped to js', function () {
 test('reduced motion block present', function () {
     assert_true((bool)preg_match('/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[^@]*animation:\s*none/s', css()), 'reduced-motion block disables animations');
 });
-test('legal footer links hidden until pages exist', function () {
+test('footer links only legal pages that exist', function () {
     $h = render_home();
-    foreach (['/privacy', '/terms', '/cookies', '/accessibility'] as $p) assert_not_contains("href=\"$p\"", $h);
+    foreach (['/privacy', '/terms'] as $p) assert_contains("href=\"$p\"", $h);
+    foreach (['/cookies', '/accessibility'] as $p) assert_not_contains("href=\"$p\"", $h);
     assert_contains('id="cc-open"', $h);
 });
 test('palette tokens', function () {

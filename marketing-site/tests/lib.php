@@ -24,28 +24,52 @@ function assert_not_contains(string $needle, string $haystack, string $msg = '')
     if (str_contains($haystack, $needle)) throw new AssertionFailed(($msg ? "$msg: " : '') . "unexpected '$needle'");
 }
 
-/** Full HTML of "/" rendered without a database. $blocks: 'home/<section>' => ['data'=>[], 'visible'=>bool]. */
-function render_home(array $blocks = []): string {
+/**
+ * Run $fn with test stand-ins for saved data (no database):
+ * $blocks 'home/<section>' => ['data'=>[], 'visible'=>bool]; $settings key => value; $pages slug => saved-page fields.
+ */
+function with_state(array $blocks, ?array $settings, array $pages, callable $fn): mixed {
     $GLOBALS['PP_TEST_BLOCKS'] = $blocks;
+    $GLOBALS['PP_TEST_SETTINGS'] = $settings ?? [];
+    $GLOBALS['PP_TEST_PAGES'] = $pages;
+    try { return $fn(); }
+    finally { unset($GLOBALS['PP_TEST_BLOCKS'], $GLOBALS['PP_TEST_SETTINGS'], $GLOBALS['PP_TEST_PAGES']); }
+}
+
+/** Full HTML of a public view inside the layout, rendered the way index.php's render() does. */
+function render_view(string $view, string $path, array $vars = [], array $blocks = [], ?array $settings = null, array $pages = []): string {
+    require_once APP_DIR . '/lib/seo.php';
     $level = ob_get_level();
     try {
-        return (static function (): string {
-            $path = '/';
+        return with_state($blocks, $settings, $pages, static function () use ($view, $path, $vars): string {
+            extract($vars);
             $GLOBALS['path'] = $path;
-            $robots = 'index,follow';
-            $page_title = 'Principle Pitch — Structure your thinking';
-            $page_desc = 'Turn scattered thinking into structured, persuasive decisions with 72+ frameworks and a built-in AI coach.';
+            $robots = $robots ?? 'index,follow';
+            $page_title = $page_title ?? 'Principle Pitch — Structure your thinking';
+            $page_desc = $page_desc ?? 'Turn scattered thinking into structured, persuasive decisions with 72+ frameworks and a built-in AI coach.';
             ob_start();
-            require APP_DIR . '/views/home.php';
+            require APP_DIR . "/views/$view.php";
             $content = ob_get_clean();
             ob_start();
             require APP_DIR . '/partials/layout.php';
             return (string)ob_get_clean();
-        })();
+        });
     } finally {
         while (ob_get_level() > $level) ob_end_clean();
-        unset($GLOBALS['PP_TEST_BLOCKS']);
     }
+}
+
+/** Full HTML of "/" rendered without a database. $blocks: 'home/<section>' => ['data'=>[], 'visible'=>bool]. */
+function render_home(array $blocks = [], ?array $settings = null, array $pages = []): string {
+    return render_view('home', '/', [], $blocks, $settings, $pages);
+}
+
+/** A simple page (privacy, terms) rendered as index.php does, or null when it would 404. */
+function render_legal(string $slug, array $pages = [], ?array $settings = null): ?string {
+    require_once APP_DIR . '/lib/seo.php';
+    $pg = with_state([], $settings, $pages, fn() => isset(page_defaults()[$slug]) ? site_page($slug) : null);
+    if (!$pg || !$pg['published']) return null;
+    return render_view('page', '/' . $slug, ['pg' => $pg, 'page_title' => $pg['title'] . ' — Principle Pitch', 'page_desc' => $pg['desc']], [], $settings, $pages);
 }
 
 function xp(string $html): DOMXPath {

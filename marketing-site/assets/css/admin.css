@@ -26,3 +26,4 @@ textarea{resize:vertical}input:focus,textarea:focus,select:focus{outline:2px sol
 .row2{display:flex;gap:10px;margin:10px 0;align-items:center}.row2 input{margin:0;max-width:260px}.stack{display:grid;gap:10px;max-width:360px}.stack input{margin:0}
 .inlineform{display:inline;margin-top:14px}
 @media(max-width:800px){body.adm{flex-direction:column}.side{width:100%;height:auto;position:static}.mainc{padding:20px}}
+.help{font-size:.82rem;margin:-6px 0 14px}.card .err{margin:4px 0 8px}

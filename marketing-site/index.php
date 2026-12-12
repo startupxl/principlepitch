@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require __DIR__ . '/app/lib/core.php';
 require __DIR__ . '/app/lib/blocks.php';
+require __DIR__ . '/app/lib/seo.php';
 
 if (!is_file(APP_DIR . '/storage/installed.lock')) {
     if (is_file(__DIR__ . '/install.php')) { header('Location: /install.php'); exit; }
@@ -32,21 +33,28 @@ if ($r) { q('UPDATE redirects SET hits=hits+1 WHERE id=?', [$r['id']]); header('
 
 send_headers();
 
+$slug = ltrim($path, '/');
 switch ($path) {
     case '/':
+        header('Link: ' . link_header());
         render('home'); break;
     case '/thank-you':
         $robots = 'noindex,follow'; render('thank-you'); break;
     case '/robots.txt':
         header('Content-Type: text/plain; charset=utf-8');
-        echo "User-agent: *\nDisallow: /admin/\nDisallow: /app/\nDisallow: /thank-you\n\nSitemap: " . base_url() . "/sitemap.xml\n";
-        break;
+        echo robots_txt(); break;
     case '/sitemap.xml':
         header('Content-Type: application/xml; charset=utf-8');
-        echo '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' . h(base_url()) . '/</loc><changefreq>weekly</changefreq></url></urlset>';
-        break;
+        echo sitemap_xml(); break;
+    case '/llms.txt':
+        header('Content-Type: text/plain; charset=utf-8');
+        echo llms_txt(); break;
     default:
-        not_found($path);
+        $pg = isset(page_defaults()[$slug]) ? site_page($slug) : null;
+        if ($pg && $pg['published']) {
+            header('Link: ' . link_header());
+            render('page', ['pg' => $pg, 'page_title' => $pg['title'] . ' — ' . setting('site_name', 'Principle Pitch'), 'page_desc' => $pg['desc']]);
+        } else not_found($path);
 }
 
 function render(string $view, array $vars = []): void {

@@ -1,8 +1,10 @@
 <?php
+require_once APP_DIR . '/lib/pages.php';
 $site = setting('site_name', 'Principle Pitch');
 $url = base_url();
 $canon = $url . ($path === '/' ? '/' : $path);
-$og = setting('og_image', $url . '/assets/img/og.png');
+$og = (string)setting('og_image', '/assets/img/og.png');
+if (str_starts_with($og, '/')) $og = $url . $og;
 $sameAs = array_values(array_filter((array)setting('socials', [])));
 $graph = [
   ['@type' => 'Organization', '@id' => $url . '/#org', 'name' => $site, 'url' => $url, 'logo' => $url . '/assets/img/icon-512.png', 'sameAs' => $sameAs],
@@ -11,6 +13,9 @@ $graph = [
    'offers' => !empty($offers_ld) ? $offers_ld : ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD']],
 ];
 if (!empty($faq_ld)) $graph[] = $faq_ld;
+foreach (($extra_ld ?? []) as $ld) $graph[] = $ld;
+$legal = published_pages();
+$social_label = fn(string $u): string => ['linkedin.com' => 'LinkedIn', 'x.com' => 'X', 'twitter.com' => 'X', 'youtube.com' => 'YouTube', 'github.com' => 'GitHub', 'instagram.com' => 'Instagram', 'facebook.com' => 'Facebook', 'threads.net' => 'Threads', 'producthunt.com' => 'Product Hunt', 'crunchbase.com' => 'Crunchbase'][preg_replace('/^www\./', '', (string)parse_url($u, PHP_URL_HOST))] ?? preg_replace('/^www\./', '', (string)parse_url($u, PHP_URL_HOST));
 $nav = [['#frameworks','Frameworks'],['#coach','AI Coach'],['#how','How It Works'],['#pricing','Pricing'],['#faq','FAQ']];
 ?><!doctype html>
 <html lang="en">
@@ -32,6 +37,8 @@ $nav = [['#frameworks','Frameworks'],['#coach','AI Coach'],['#how','How It Works
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/assets/site.webmanifest">
+<link rel="describedby" type="text/plain" href="/llms.txt">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= asset('assets/css/site.css') ?>">
 <?php foreach (($extra_css ?? []) as $css): ?><link rel="stylesheet" href="<?= asset($css) ?>">
@@ -55,8 +62,8 @@ $nav = [['#frameworks','Frameworks'],['#coach','AI Coach'],['#how','How It Works
   <div class="foot-grid">
     <div><a class="brand" href="/"><span>Principle<em>Pitch</em></span></a><p class="muted">Structure your thinking. Decide with clarity.</p></div>
     <div><h3>Product</h3><a href="/#frameworks">Frameworks</a><a href="/#coach">AI Coach</a><a href="/#how">How It Works</a><a href="/#pricing">Pricing</a></div>
-    <div><h3>Company</h3><a href="/#faq">FAQ</a><a href="mailto:hello@principlepitch.com">Contact</a></div>
-    <div><h3>Privacy</h3><button type="button" class="linkbtn" id="cc-open">Cookie preferences</button></div>
+    <div><h3>Company</h3><a href="/#faq">FAQ</a><a href="mailto:hello@principlepitch.com">Contact</a><?php foreach ($sameAs as $sl): ?><a href="<?= h($sl) ?>" rel="me noopener" target="_blank"><?= h($social_label($sl)) ?></a><?php endforeach; ?></div>
+    <div><h3>Legal</h3><?php foreach ($legal as $lp): ?><a href="/<?= h($lp['slug']) ?>"><?= h($lp['nav']) ?></a><?php endforeach; ?><button type="button" class="linkbtn" id="cc-open">Cookie preferences</button></div>
   </div>
   <p class="copy">© <?= date('Y') ?> <?= h($site) ?>. All rights reserved.</p>
 </footer>

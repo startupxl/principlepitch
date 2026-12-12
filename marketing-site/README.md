@@ -24,14 +24,18 @@ It writes `Claude outputs/principlepitch-com-YYYY-MM-DD.zip` and refuses to run 
    The installer writes `app/config.php` and locks itself; it can't be run again.
 4. Log in at `https://principlepitch.com/admin/`.
 5. Account → turn on two-factor authentication.
-6. Analytics (optional): there's no Settings screen in the admin yet. In hPanel → phpMyAdmin, add rows to the `settings` table
-   with `k` = `ga4_id` and/or `clarity_id`. The value `v` must include double quotes, for example `"G-ABC123XYZ"`
-   (values are stored as JSON). Or run in the SQL tab: `REPLACE INTO settings (k,v) VALUES ('ga4_id','"G-ABC123XYZ"');`
-   Nothing loads until a visitor clicks Accept on the cookie banner.
+6. Admin → **Settings**: check the site name and address, then add what you have (all optional, leave the rest empty):
+   - **Google Analytics 4** measurement ID (`G-…`) and **Microsoft Clarity** project ID. Neither loads until a visitor clicks Accept on the cookie banner.
+   - **Google Search Console** and **Bing Webmaster Tools** verification codes (pasting the whole `<meta>` tag works). Then submit
+     `https://principlepitch.com/sitemap.xml` in both.
+   - **Official social profiles**, one link per line. They appear in the footer and tell search engines which profiles are yours. Real ones only.
+   - **Social share image**, if you want something other than the built-in one.
+7. Admin → **Legal pages**: read the Privacy Policy and Terms of Service. The launch copy is a plain-language draft, not legal advice:
+   have a lawyer review it, edit it there, and save. Both pages are linked in the footer.
 
 ## Editing content
 
-Admin → Sections. Each homepage section has its own form, a Show/Hide switch, and revisions you can restore.
+Admin → Page sections. Each homepage section has its own form, a Show/Hide switch, and revisions you can restore.
 Lists (pain points, picker situations, plans, FAQ, chat lines) are rows you can add, remove and reorder.
 
 Things to know:
@@ -41,6 +45,17 @@ Things to know:
 - **Pricing:** fill in "Annual price" on any plan to show a Monthly/Annual switch. Leave all of them empty to hide it.
   Plan prices also feed Google's structured data, so keep them as plain amounts like `$19`.
 - **Social proof:** hidden until you add real quotes and switch the section on. Never add invented ones.
+
+## Settings, legal pages and files for search engines
+
+- **Admin → Settings** holds the site name and address, analytics and Clarity IDs, search-engine verification, social profiles,
+  the share image, and whether AI companies may train models on the site's text (off by default; AI search engines can still read and cite it).
+  Every save is recorded in My account → Recent activity.
+- **Admin → Legal pages** edits `/privacy` and `/terms` (Markdown: `## Heading`, `- list`, `**bold**`, `[link](https://…)`).
+  Untick Published to take a page down; it then leaves the footer and the sitemap. Each page keeps its last 10 saves.
+  Keep the privacy wording in step with the "Is my data private?" FAQ answer.
+- `/robots.txt`, `/sitemap.xml` and `/llms.txt` are generated from the live content, so they update by themselves.
+  After uploading, make sure no old static `robots.txt`, `sitemap.xml` or `llms.txt` file is left in `public_html`: it would be served instead.
 
 ## Updating the site later
 
@@ -55,7 +70,7 @@ Content you edited in the admin lives in the database and is not touched by code
 
 ## Going live
 
-The page describes Principle Pitch v2 (72+ frameworks, AI coach in every framework, Free/Pro/Team plans).
+The page describes Principle Pitch v2 (72+ frameworks, AI coach in every framework on Pro and Team, Free/Pro/Team plans; the Free plan has no AI features).
 Publish it when v2 is live in the app, so every claim on the page is true on the day people read it.
 
 ## Cloudflare (optional)

@@ -4,7 +4,7 @@
 <body class="adm <?= $user ? '' : 'bare' ?>">
 <?php if ($user): ?>
 <aside class="side"><div class="logo">Principle<em>Pitch</em><small>Admin</small></div>
-<nav><?php foreach (['dashboard' => 'Dashboard', 'sections' => 'Page sections', 'account' => 'My account'] as $k => $l): ?>
+<nav><?php foreach (['dashboard' => 'Dashboard', 'sections' => 'Page sections', 'pages' => 'Legal pages', 'settings' => 'Settings', 'account' => 'My account'] as $k => $l): ?>
 <a href="/admin/?p=<?= $k ?>" class="<?= str_starts_with($p, rtrim($k, 's')) ? 'on' : '' ?>"><?= h($l) ?></a><?php endforeach; ?>
 <a href="/" target="_blank" rel="noopener">View site ↗</a></nav>
 <form method="post" action="/admin/?p=logout"><?= csrf_field() ?><button class="linkbtn">Log out (<?= h($user['email']) ?>)</button></form></aside>
