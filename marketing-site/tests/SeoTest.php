@@ -24,3 +24,8 @@ test('manifest lists png icons', function () {
     $m = json_decode(file_get_contents(ROOT_DIR . '/assets/site.webmanifest'), true);
     assert_true(in_array('512x512', array_column($m['icons'], 'sizes'), true), '512 icon');
 });
+test('preloaded font url matches the css url', function () {
+    preg_match('#rel="preload" href="([^"]+inter[^"]*)"#', render_home(), $m);
+    assert_true(isset($m[1]), 'preload present');
+    assert_contains('url(' . $m[1] . ')', preg_replace('/url\(["\']?([^"\')]+)["\']?\)/', 'url($1)', str_replace('../', '/assets/', file_get_contents(ROOT_DIR . '/assets/css/site.css'))));
+});

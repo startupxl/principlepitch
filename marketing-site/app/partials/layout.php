@@ -32,7 +32,7 @@ $nav = [['#frameworks','Frameworks'],['#coach','AI Coach'],['#how','How It Works
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/assets/site.webmanifest">
-<link rel="preload" href="<?= asset('assets/fonts/inter-latin-wght-normal.woff2') ?>" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= asset('assets/css/site.css') ?>">
 <?php foreach (($extra_css ?? []) as $css): ?><link rel="stylesheet" href="<?= asset($css) ?>">
 <?php endforeach; ?>
@@ -42,7 +42,7 @@ $nav = [['#frameworks','Frameworks'],['#coach','AI Coach'],['#how','How It Works
 <div class="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
-  <a class="brand" href="/" aria-label="<?= h($site) ?> home"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 4 9v8c0 6 5 10 12 12 7-2 12-6 12-12V9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 9v14M10 14h12M12 19h8" stroke="#444CE7" stroke-width="1.6"/></svg><span>Principle<em>Pitch</em></span></a>
+  <a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 4 9v8c0 6 5 10 12 12 7-2 12-6 12-12V9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 9v14M10 14h12M12 19h8" stroke="#444CE7" stroke-width="1.6"/></svg><span>Principle<em>Pitch</em></span><span class="sr-only"> home</span></a>
   <nav class="nav-links" aria-label="Primary" id="navlinks">
     <?php foreach ($nav as [$href, $label]): ?><a href="/<?= h($href) ?>"><?= h($label) ?></a><?php endforeach; ?>
   </nav>
@@ -53,9 +53,9 @@ $nav = [['#frameworks','Frameworks'],['#coach','AI Coach'],['#how','How It Works
 <footer class="foot">
   <div class="foot-grid">
     <div><a class="brand" href="/"><span>Principle<em>Pitch</em></span></a><p class="muted">Structure your thinking. Decide with clarity.</p></div>
-    <div><h4>Product</h4><a href="/#frameworks">Frameworks</a><a href="/#coach">AI Coach</a><a href="/#how">How It Works</a><a href="/#pricing">Pricing</a></div>
-    <div><h4>Company</h4><a href="/#faq">FAQ</a><a href="mailto:hello@principlepitch.com">Contact</a></div>
-    <div><h4>Privacy</h4><button type="button" class="linkbtn" id="cc-open">Cookie preferences</button></div>
+    <div><h3>Product</h3><a href="/#frameworks">Frameworks</a><a href="/#coach">AI Coach</a><a href="/#how">How It Works</a><a href="/#pricing">Pricing</a></div>
+    <div><h3>Company</h3><a href="/#faq">FAQ</a><a href="mailto:hello@principlepitch.com">Contact</a></div>
+    <div><h3>Privacy</h3><button type="button" class="linkbtn" id="cc-open">Cookie preferences</button></div>
   </div>
   <p class="copy">© <?= date('Y') ?> <?= h($site) ?>. All rights reserved.</p>
 </footer>

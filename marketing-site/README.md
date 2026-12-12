@@ -44,7 +44,7 @@ Things to know:
 
 1. Build a new zip (above).
 2. Upload and extract it over `public_html`, overwriting files.
-3. **Never overwrite or delete** `app/config.php`, `app/storage/` or `uploads/`. The zip doesn't contain them, so a plain extract is safe; just don't delete the folder first.
+3. **Never delete** `app/config.php`, `app/storage/` or `uploads/`. The zip has no `config.php` and only empty placeholder files in the other two, so extracting over the site keeps your data; just don't delete `public_html` first.
 
 Content you edited in the admin lives in the database and is not touched by code updates.
 
