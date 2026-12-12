@@ -33,6 +33,8 @@ It writes `Claude outputs/principlepitch-com-YYYY-MM-DD.zip` and refuses to run 
      `https://principlepitch.com/sitemap.xml` in both.
    - **Official social profiles**, one link per line. They appear in the footer and tell search engines which profiles are yours. Real ones only.
    - **Social share image**, if you want something other than the built-in one.
+   - **Company**: prefilled with Weekend Launchpad (OPC) Private Limited, https://wkndlp.com and its CIN (from wkndlp.com). It appears in the
+     footer credit and structured data. The legal pages name the company in their text, so edit those too if it ever changes.
 7. Admin → **Legal pages**: read the Privacy Policy, Terms of Service, Cookie Policy and Accessibility Statement. The launch copy is a
    plain-language draft, not legal advice: have a lawyer review it, edit it there, and save. All four are linked in the footer.
 8. Delete `install.php` in File Manager (it's locked anyway, but there's no reason to keep it).

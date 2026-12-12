@@ -76,3 +76,14 @@ test('md() lists contain only list items', function () {
     assert_same(3, $x->query('//ul/li')->length);
     foreach ($x->query('//ul') as $ul) assert_same('', trim(implode('', array_map(fn($n) => $n instanceof DOMText ? $n->wholeText : '', iterator_to_array($ul->childNodes)))), 'no stray text in <ul>');
 });
+
+test('legal pages name the company behind Principle Pitch', function () {
+    $priv = squish(visible_text(xp(render_legal('privacy'))->query('//main')->item(0)));
+    assert_contains('Weekend Launchpad (OPC) Private Limited', $priv);
+    assert_contains('CIN U72200TN2021OPC145130', $priv);
+    assert_contains("India's Digital Personal Data Protection Act, 2023", $priv);
+    $terms = squish(visible_text(xp(render_legal('terms'))->query('//main')->item(0)));
+    assert_contains('owned and run by Weekend Launchpad (OPC) Private Limited', $terms);
+    assert_contains('These terms are governed by the laws of India.', $terms);
+    foreach (['privacy', 'terms', 'cookies'] as $slug) assert_contains(COMPANY_DEFAULTS['company_name'], page_defaults()[$slug]['body'], $slug);
+});

@@ -13,6 +13,9 @@ function settings_fields(): array {
         'bing_verify'   => ['text', 'Bing Webmaster Tools verification', 'The content value of the msvalidate.01 meta tag. You can paste the whole tag.', ''],
         'socials'       => ['lines', 'Official social profiles', 'One https:// link per line (LinkedIn, X, YouTube…). Real profiles only: search engines use these to identify the brand.', "https://www.linkedin.com/company/…"],
         'og_image'      => ['url', 'Social share image', '1200×630 image shown when the site is shared. Leave empty to use the built-in image.', '/assets/img/og.png'],
+        'company_name'  => ['text', 'Company (legal name)', 'The company that owns Principle Pitch. Shown in the footer, the legal pages and structured data.', COMPANY_DEFAULTS['company_name']],
+        'company_url'   => ['url', 'Company website', 'Linked from the footer.', COMPANY_DEFAULTS['company_url']],
+        'company_cin'   => ['text', 'Company registration number (CIN)', 'Shown in the footer and in structured data.', COMPANY_DEFAULTS['company_cin']],
         'ai_train'      => ['bool', 'Let AI companies train models on this site\'s text', 'Off by default. AI search and answer engines can still read and cite the site either way.', ''],
     ];
 }
@@ -65,6 +68,16 @@ function clean_settings(array $in): array {
     if ($og !== '' && !preg_match('~^(https://[^\s<>"]+|/[^\s<>"]*)$~i', $og)) $err['og_image'] = 'Use an https:// link or a path on this site, like /uploads/share.png.';
     $v['og_image'] = $og !== '' ? mb_substr($og, 0, 500) : null;
 
+    $co = preg_replace('/\s+/', ' ', $str('company_name'));
+    if (mb_strlen($co) > 120) $err['company_name'] = 'Keep the company name under 120 characters.';
+    $v['company_name'] = $co !== '' ? $co : null;
+    $cu = rtrim($str('company_url'), '/');
+    if ($cu !== '' && !preg_match('~^https://[^\s<>"]+$~i', $cu)) $err['company_url'] = 'Use an https:// link.';
+    $v['company_url'] = $cu !== '' ? $cu : null;
+    $cin = strtoupper(preg_replace('/\s+/', '', $str('company_cin')));
+    if ($cin !== '' && !preg_match('/^[A-Z0-9]{8,30}$/', $cin)) $err['company_cin'] = 'A CIN is letters and numbers only, like U72200TN2021OPC145130.';
+    $v['company_cin'] = $cin !== '' ? $cin : null;
+
     $v['ai_train'] = !empty($in['ai_train']) ? true : null;
     return [$v, $err];
 }
@@ -73,7 +86,7 @@ function clean_settings(array $in): array {
 function settings_form_values(): array {
     $out = [];
     foreach (settings_fields() as $k => $f) {
-        $val = setting($k, $k === 'site_name' ? 'Principle Pitch' : null);
+        $val = setting($k, $k === 'site_name' ? 'Principle Pitch' : (COMPANY_DEFAULTS[$k] ?? null));
         $out[$k] = $f[0] === 'lines' ? implode("\n", (array)$val) : ($f[0] === 'bool' ? (bool)$val : (string)$val);
     }
     return $out;

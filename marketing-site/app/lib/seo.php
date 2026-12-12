@@ -44,6 +44,8 @@ function llms_txt(): string {
 
     [$hero] = $sec('hero');
     $out = "# $site\n\n> " . $one($hero['sub']) . "\n\n";
+    $co = company();
+    if ($co['name'] !== '') $out .= "$site is a product of {$co['name']}" . ($co['url'] !== '' ? " ({$co['url']})" : '') . ", a company registered in India.\n\n";
 
     $links = [];
     [$lib, $libOn] = $sec('library');

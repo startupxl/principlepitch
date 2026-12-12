@@ -71,3 +71,19 @@ test('readme no longer sends the owner to phpMyAdmin for analytics', function ()
     assert_not_contains('REPLACE INTO settings', $r);
     assert_contains('Admin → Settings', $r);
 });
+
+test('footer and structured data credit the company, editable in Settings', function () {
+    $x = xp(render_home());
+    $copy = squish($x->query('//footer//p[contains(@class,"copy")]')->item(0)->textContent);
+    assert_same('© ' . date('Y') . ' Principle Pitch, a product of Weekend Launchpad (OPC) Private Limited (CIN U72200TN2021OPC145130). All rights reserved.', $copy);
+    assert_same(1, $x->query('//footer//a[@href="https://wkndlp.com"]')->length);
+    $org = json_decode($x->query('//script[@type="application/ld+json"]')->item(0)->textContent, true)['@graph'][0];
+    assert_same('Weekend Launchpad (OPC) Private Limited', $org['parentOrganization']['legalName']);
+    assert_same('U72200TN2021OPC145130', $org['parentOrganization']['identifier']);
+    assert_same(['customer support', 'sales'], array_column($org['contactPoint'], 'contactType'));
+    $edited = render_home([], ['company_name' => 'Acme Ltd', 'company_url' => 'https://acme.example', 'company_cin' => 'X1234567']);
+    assert_contains('a product of <a class="inline" href="https://acme.example">Acme Ltd</a> (CIN X1234567)', $edited);
+    [, $err] = clean_settings(['site_name' => 'PP', 'company_cin' => 'not a cin!', 'company_url' => 'http://insecure.example']);
+    assert_same(['company_url', 'company_cin'], array_keys($err));
+    assert_contains('is a product of Weekend Launchpad (OPC) Private Limited (https://wkndlp.com)', with_state([], [], [], fn() => llms_txt()));
+});

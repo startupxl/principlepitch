@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     foreach ($fields as $k => $f) $vals[$k] = $f[0] === 'bool' ? !empty($_POST[$k]) : (string)($_POST[$k] ?? '');
 }
-$groups = ['Site' => ['site_name', 'site_url', 'og_image', 'socials'], 'Analytics' => ['ga4_id', 'clarity_id'], 'Search engine verification' => ['google_verify', 'bing_verify'], 'AI crawlers' => ['ai_train']];
+$groups = ['Site' => ['site_name', 'site_url', 'og_image', 'socials'], 'Company' => ['company_name', 'company_url', 'company_cin'], 'Analytics' => ['ga4_id', 'clarity_id'], 'Search engine verification' => ['google_verify', 'bing_verify'], 'AI crawlers' => ['ai_train']];
 ?>
 <h1>Settings</h1>
 <?php if ($errors): ?><p class="err" role="alert">Nothing was saved. Fix the <?= count($errors) === 1 ? 'field' : count($errors) . ' fields' ?> marked below.</p><?php endif; ?>

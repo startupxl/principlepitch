@@ -6,8 +6,13 @@ $canon = $url . ($path === '/' ? '/' : $path);
 $og = (string)setting('og_image', '/assets/img/og.png');
 if (str_starts_with($og, '/')) $og = $url . $og;
 $sameAs = array_values(array_filter((array)setting('socials', [])));
+$co = company();
 $graph = [
-  ['@type' => 'Organization', '@id' => $url . '/#org', 'name' => $site, 'url' => $url, 'logo' => $url . '/assets/img/icon-512.png', 'sameAs' => $sameAs],
+  ['@type' => 'Organization', '@id' => $url . '/#org', 'name' => $site, 'url' => $url, 'logo' => ['@type' => 'ImageObject', 'url' => $url . '/assets/img/icon-512.png', 'width' => 512, 'height' => 512],
+   'email' => 'hello@principlepitch.com', 'sameAs' => $sameAs,
+   'contactPoint' => [['@type' => 'ContactPoint', 'contactType' => 'customer support', 'email' => 'hello@principlepitch.com', 'availableLanguage' => 'English'],
+                      ['@type' => 'ContactPoint', 'contactType' => 'sales', 'email' => 'sales@principlepitch.com', 'availableLanguage' => 'English']]]
+   + ($co['name'] !== '' ? ['parentOrganization' => array_filter(['@type' => 'Organization', 'name' => $co['name'], 'legalName' => $co['name'], 'url' => $co['url'] ?: null, 'identifier' => $co['cin'] ?: null, 'address' => ['@type' => 'PostalAddress', 'addressCountry' => 'IN']])] : []),
   ['@type' => 'WebSite', '@id' => $url . '/#site', 'url' => $url, 'name' => $site, 'publisher' => ['@id' => $url . '/#org']],
   ['@type' => 'SoftwareApplication', 'name' => $site, 'applicationCategory' => 'BusinessApplication', 'operatingSystem' => 'Web', 'url' => $url,
    'offers' => !empty($offers_ld) ? $offers_ld : ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD']],
@@ -67,7 +72,7 @@ $nav = [['#frameworks','Frameworks'],['#coach','AI Coach'],['#how','How It Works
     <div><h3>Company</h3><a href="/#faq">FAQ</a><a href="mailto:hello@principlepitch.com">Contact</a><?php foreach ($sameAs as $sl): ?><a href="<?= h($sl) ?>" rel="me noopener" target="_blank"><?= h($social_label($sl)) ?></a><?php endforeach; ?></div>
     <div><h3>Legal</h3><?php foreach ($legal as $lp): ?><a href="/<?= h($lp['slug']) ?>"><?= h($lp['nav']) ?></a><?php endforeach; ?><button type="button" class="linkbtn" id="cc-open">Cookie preferences</button></div>
   </div>
-  <p class="copy">© <?= date('Y') ?> <?= h($site) ?>. All rights reserved.</p>
+  <p class="copy">© <?= date('Y') ?> <?= h($site) ?><?php if ($co['name'] !== ''): ?>, a product of <?php if ($co['url'] !== ''): ?><a class="inline" href="<?= h($co['url']) ?>"><?= h($co['name']) ?></a><?php else: ?><?= h($co['name']) ?><?php endif; ?><?php if ($co['cin'] !== ''): ?> (CIN <?= h($co['cin']) ?>)<?php endif; ?><?php endif; ?>. All rights reserved.</p>
 </footer>
 <div class="consent" id="consent" role="dialog" aria-label="Cookie preferences" hidden>
   <p>We use optional analytics cookies to improve the site. Nothing loads until you choose.</p>

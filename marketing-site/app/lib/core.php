@@ -72,6 +72,14 @@ function set_setting(string $k, $v): void {
     q('REPLACE INTO settings (k,v) VALUES (?,?)', [$k, json_encode($v, JSON_UNESCAPED_UNICODE)]);
 }
 
+/** Owner of Principle Pitch, from wkndlp.com (editable in Admin → Settings → Company). */
+const COMPANY_DEFAULTS = ['company_name' => 'Weekend Launchpad (OPC) Private Limited', 'company_url' => 'https://wkndlp.com', 'company_cin' => 'U72200TN2021OPC145130'];
+function company(): array {
+    $c = [];
+    foreach (COMPANY_DEFAULTS as $k => $d) $c[substr($k, 8)] = (string)setting($k, $d);
+    return $c;   // ['name' => …, 'url' => …, 'cin' => …]
+}
+
 /* ---------- session / CSRF ---------- */
 function start_session(): void {
     if (session_status() === PHP_SESSION_ACTIVE) return;

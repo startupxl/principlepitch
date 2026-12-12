@@ -5,7 +5,7 @@ declare(strict_types=1);
  * The copy below is the launch default: it renders until the owner saves an edit. It is a plain-language draft
  * for legal review, not legal advice. Keep the privacy wording in line with the "Is my data private?" FAQ.
  */
-const PAGE_DEFAULT_DATE = '2026-12-12';
+const PAGE_DEFAULT_DATE = '2026-12-12';   // keep the company details in step with COMPANY_DEFAULTS (core.php)
 
 function page_defaults(): array {
     return [
@@ -18,7 +18,7 @@ function page_defaults(): array {
 
 ## Who we are
 
-Principle Pitch ("we", "us") runs this website, principlepitch.com, and the Principle Pitch app at app.principlepitch.com. For any question about this policy or your data, email [hello@principlepitch.com](mailto:hello@principlepitch.com).
+Principle Pitch is a product of Weekend Launchpad (OPC) Private Limited ("Weekend Launchpad", "we", "us"), a company registered in India (CIN U72200TN2021OPC145130). We run this website, principlepitch.com, and the Principle Pitch app at app.principlepitch.com, and we are responsible for your personal data. For any question about this policy or your data, email [hello@principlepitch.com](mailto:hello@principlepitch.com).
 
 ## What we collect
 
@@ -45,7 +45,7 @@ The AI coach and AI-assist actions are available on Pro and Team plans only. Whe
 
 ## Who processes your data for us
 
-We use a small number of service providers to run Principle Pitch: hosting and database services that store your account and workspaces, our AI provider for AI features on paid plans, a payment processor for paid plans and, only if you accept analytics, Google Analytics and Microsoft Clarity on this website. They may use your data only to provide their service to us.
+We use a small number of service providers to run Principle Pitch: hosting and database services that store your account and workspaces (this website is hosted by Hostinger), our AI provider for AI features on paid plans, a payment processor for paid plans and, only if you accept analytics, Google Analytics and Microsoft Clarity on this website. They may use your data only to provide their service to us.
 
 ## Cookies
 
@@ -57,7 +57,7 @@ We keep your account and workspaces while your account is open. If you ask us to
 
 ## Your rights
 
-Depending on where you live (for example under the GDPR in the EU and UK, India's Digital Personal Data Protection Act or California's CCPA), you can ask to access, correct, export or delete your personal data, or object to how we use it. Email [hello@principlepitch.com](mailto:hello@principlepitch.com). You can also complain to your local data protection authority.
+Depending on where you live (for example under India's Digital Personal Data Protection Act, 2023, the GDPR in the EU and UK, or California's CCPA), you can ask to access, correct, export or delete your personal data, or object to how we use it. Email [hello@principlepitch.com](mailto:hello@principlepitch.com). You can also complain to your local data protection authority.
 
 ## Children
 
@@ -81,7 +81,7 @@ MD,
 
 ## Agreement
 
-By creating an account or using Principle Pitch (principlepitch.com and app.principlepitch.com), you agree to these terms and to our [Privacy Policy](/privacy). If you use Principle Pitch for an organisation, you confirm you may accept these terms on its behalf.
+Principle Pitch (principlepitch.com and app.principlepitch.com) is owned and run by Weekend Launchpad (OPC) Private Limited ("Weekend Launchpad", "we", "us"), a company registered in India (CIN U72200TN2021OPC145130). By creating an account or using Principle Pitch, you agree to these terms and to our [Privacy Policy](/privacy). If you use Principle Pitch for an organisation, you confirm you may accept these terms on its behalf.
 
 ## Your account
 
@@ -118,6 +118,10 @@ You can stop using Principle Pitch and cancel at any time. We may suspend or clo
 ## Liability
 
 Principle Pitch is provided "as is". As far as the law allows, we aren't liable for indirect or consequential losses, and our total liability for any claim is limited to what you paid us in the 12 months before it. Nothing in these terms limits liability that the law doesn't allow us to limit.
+
+## Governing law
+
+These terms are governed by the laws of India.
 
 ## Changes to these terms
 
@@ -164,7 +168,7 @@ Use **Cookie preferences** at the bottom of any page to accept or reject analyti
 
 ## Contact
 
-Questions: [hello@principlepitch.com](mailto:hello@principlepitch.com).
+This website is run by Weekend Launchpad (OPC) Private Limited. Questions: [hello@principlepitch.com](mailto:hello@principlepitch.com).
 MD,
         ],
         'accessibility' => [
