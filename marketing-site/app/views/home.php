@@ -12,6 +12,7 @@ $faq_ld = $faq_items ? ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) =
 $page_title = 'Principle Pitch — Structure Your Thinking with 72+ Proven Frameworks';
 $page_desc = 'Turn scattered thinking into structured, persuasive decisions. 72+ proven frameworks and a built-in AI coach, free to start.';
 $extra_css = ['assets/css/home.css'];
+$extra_js = ['assets/js/home.js'];
 
 $words = array_slice(array_values(array_filter(array_map(fn($w) => trim((string)($w['text'] ?? '')), $hero['words'] ?? []), 'strlen')), 0, 6);
 $nw = count($words);
@@ -57,6 +58,34 @@ $nw = count($words);
     <?php foreach ($b['items'] as $i => $c): ?>
     <article class="card reveal tilt"><span class="num"><?= sprintf('%02d', $i + 1) ?></span><h3><?= h($c['title']) ?></h3><p><?= h($c['body']) ?></p></article>
     <?php endforeach; ?>
+  </div>
+</div></section>
+<?php endif; ?>
+
+<?php if ($S['demo'][1]): $b = $S['demo'][0];
+  $scatter = [[34, -46, -9], [160, 30, 7], [60, 120, -5], [210, -10, 11], [120, 70, -12], [20, 40, 6]]; ?>
+<section class="sec sec--soft demo" id="demo" data-sequence><div class="wrap demo-grid">
+  <div class="demo-copy">
+    <p class="eyebrow reveal"><?= h($b['eyebrow']) ?></p>
+    <h2 class="h2 reveal"><?= h($b['headline']) ?></h2>
+    <p class="lead reveal"><?= h($b['sub']) ?></p>
+    <?php if ($b['time_after'] !== ''): ?>
+    <p class="demo-time reveal"><b data-time-from="<?= h($b['time_before']) ?>"><?= h($b['time_after']) ?></b><?php if ($b['time_before'] !== ''): ?> <s><?= h($b['time_before']) ?></s><?php endif; ?><small><?= h($b['time_caption']) ?></small></p>
+    <?php endif; ?>
+  </div>
+  <div class="demo-board">
+    <div class="notes">
+      <p class="board-label">Your notes</p>
+      <?php foreach ($b['notes'] as $i => $n): [$sx, $sy, $r] = $scatter[$i % count($scatter)]; ?>
+      <span class="note" style="--sx:<?= $sx ?>px;--sy:<?= $sy ?>px;--r:<?= $r ?>deg;--i:<?= $i ?>"><?= h($n['text']) ?></span>
+      <?php endforeach; ?>
+    </div>
+    <svg class="demo-arrow" viewBox="0 0 60 24" aria-hidden="true"><path d="M2 12h52M44 3l10 9-10 9"/></svg>
+    <div class="structure">
+      <?php $last = count($b['structure']) - 1; foreach ($b['structure'] as $i => $row): ?>
+      <div class="srow<?= $i === $last ? ' srow--answer' : '' ?>" style="--i:<?= $i ?>"><b><?= h($row['label']) ?></b><span><?= h($row['text']) ?></span><?php if ($i === $last): ?><svg class="pen" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M8 6 Q50 -3 93 6 Q100 20 92 33 Q50 43 7 33 Q-1 20 8 6"/></svg><?php if ($b['pin_label'] !== ''): ?><span class="pin"><?= h($b['pin_label']) ?></span><?php endif; ?><?php endif; ?></div>
+      <?php endforeach; ?>
+    </div>
   </div>
 </div></section>
 <?php endif; ?>
