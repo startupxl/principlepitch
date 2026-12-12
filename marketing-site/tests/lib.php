@@ -27,6 +27,7 @@ function assert_not_contains(string $needle, string $haystack, string $msg = '')
 /** Full HTML of "/" rendered without a database. $blocks: 'home/<section>' => ['data'=>[], 'visible'=>bool]. */
 function render_home(array $blocks = []): string {
     $GLOBALS['PP_TEST_BLOCKS'] = $blocks;
+    $level = ob_get_level();
     try {
         return (static function (): string {
             $path = '/';
@@ -42,6 +43,7 @@ function render_home(array $blocks = []): string {
             return (string)ob_get_clean();
         })();
     } finally {
+        while (ob_get_level() > $level) ob_end_clean();
         unset($GLOBALS['PP_TEST_BLOCKS']);
     }
 }
@@ -83,3 +85,14 @@ const PRIVACY_ANSWER = "Your workspaces are yours. We never use your data to tra
 const KNOWN_FRAMEWORKS = ['SWOT Analysis', 'OKR Workshop', "Porter's Five Forces", 'SCQA Storytelling', 'RACI Matrix', 'Balanced Scorecard',
     'ICE Scoring', 'McKinsey 7S', 'Eisenhower Matrix', "The Hero's Journey", 'Sales Pipeline Kanban', 'Investor Relations Hub',
     'Stakeholder Mapping', 'First Principles', 'Pyramid Principle', '5 Whys', 'RICE'];
+
+/** Text a sighted or screen-reader user gets: skips aria-hidden subtrees, <script> and <style>. */
+function visible_text(?DOMNode $n): string {
+    if (!$n) return '';
+    if ($n instanceof DOMText) return $n->wholeText;
+    if ($n instanceof DOMElement && ($n->getAttribute('aria-hidden') === 'true' || in_array($n->nodeName, ['script', 'style', 'template'], true))) return '';
+    $out = '';
+    foreach ($n->childNodes as $c) $out .= visible_text($c);
+    return $out;
+}
+function squish(string $s): string { return trim(preg_replace('/\s+/u', ' ', $s)); }

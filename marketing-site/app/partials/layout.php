@@ -45,7 +45,7 @@ $nav = [['#frameworks','Frameworks'],['#coach','AI Coach'],['#how','How It Works
   <nav class="nav-links" aria-label="Primary" id="navlinks">
     <?php foreach ($nav as [$href, $label]): ?><a href="/<?= h($href) ?>"><?= h($label) ?></a><?php endforeach; ?>
   </nav>
-  <div class="nav-cta"><a class="link" href="https://app.principlepitch.com/login">Log In</a><a class="btn btn-sm" href="https://app.principlepitch.com/signup" data-track="cta_nav">Start Free</a></div>
+  <div class="nav-cta"><a class="link" href="https://app.principlepitch.com/login">Log in</a><a class="btn btn--sm" href="https://app.principlepitch.com/signup" data-track="cta_nav">Start free</a></div>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span></button>
 </header>
 <main id="main"><?= $content ?></main>

@@ -1,156 +1,100 @@
 <?php
-/** Home page: every section reads from block(). */
-[$hero] = block('home', 'hero');
-$sections = ['stats','problem','solution','coach','how','why','library','social_proof','pricing','faq','cta'];
-$B = []; foreach ($sections as $s) { $B[$s] = block('home', $s); }
-$faq_items = $B['faq'][0]['items'] ?? [];
-$faq_ld = ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']]], $faq_items)];
-$GLOBALS['faq_ld'] = $faq_ld;
+/** Homepage (direction F). Every section reads from block(); helpers live in app/lib/view.php. */
+require_once APP_DIR . '/lib/view.php';
+
+$S = [];
+foreach (['hero', 'problem', 'demo', 'picker', 'coach', 'how', 'library', 'social_proof', 'pricing', 'faq', 'cta'] as $s) $S[$s] = block('home', $s);
+[$hero] = $S['hero'];
+
+$faq_items = $S['faq'][1] ? ($S['faq'][0]['items'] ?? []) : [];
+$faq_ld = $faq_items ? ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']]], $faq_items)] : null;
+
 $page_title = 'Principle Pitch — Structure Your Thinking with 72+ Proven Frameworks';
 $page_desc = 'Turn scattered thinking into structured, persuasive decisions. 72+ proven frameworks and a built-in AI coach, free to start.';
+$extra_css = ['assets/css/home.css'];
+
+$words = array_slice(array_values(array_filter(array_map(fn($w) => trim((string)($w['text'] ?? '')), $hero['words'] ?? []), 'strlen')), 0, 6);
+$nw = count($words);
 ?>
-<section class="hero">
-  <div class="blueprint" aria-hidden="true"></div>
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true" data-loop>
+    <span class="glow glow--1" style="width:440px;height:360px;right:4%;top:6%"></span>
+    <span class="glow glow--2" style="width:340px;height:300px;right:30%;top:42%"></span>
+    <span class="glow glow--3" style="width:300px;height:260px;right:-2%;top:56%"></span>
+  </div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <p class="badge reveal"><span class="dot"></span><?= h($hero['badge']) ?></p>
-      <h1 class="display reveal d1"><?= h($hero['headline']) ?></h1>
-      <p class="lead reveal d2"><?= h($hero['sub']) ?></p>
-      <div class="cta-row reveal d3">
-        <a class="btn btn-lg magnetic" href="<?= h($hero['cta_url']) ?>" data-track="cta_hero"><?= h($hero['cta_label']) ?></a>
-        <a class="btn btn-lg btn-ghost" href="<?= h($hero['cta2_url']) ?>"><?= h($hero['cta2_label']) ?></a>
+      <?php if ($hero['badge'] !== ''): ?><p class="pill hero-badge"><span class="dot"></span><?= h($hero['badge']) ?></p><?php endif; ?>
+      <h1 class="display"><?= h($hero['headline_before']) ?>
+        <?php if ($nw === 1): ?><span class="hl"><?= h($words[0]) ?></span>
+        <?php elseif ($nw > 1): ?><span class="rot-wrap"><span class="sr-only"><?= h($words[0]) ?></span><span class="rot rot--<?= $nw ?>" aria-hidden="true" data-loop><span class="rot-track"><?php foreach (array_merge($words, [$words[0]]) as $w): ?><span><?= h($w) ?></span><?php endforeach; ?></span></span></span>
+        <?php endif; ?>
+        <?= h($hero['headline_after']) ?></h1>
+      <p class="lead"><?= h($hero['sub']) ?></p>
+      <div class="cta-row">
+        <a class="btn btn--lg magnetic" href="<?= h($hero['cta_url']) ?>" data-track="cta_hero"><?= h($hero['cta_label']) ?></a>
+        <?php if ($hero['cta2_label'] !== ''): ?><a class="arrow-link" href="<?= h($hero['cta2_url']) ?>" data-track="cta_hero_secondary"><?= h($hero['cta2_label']) ?> <span aria-hidden="true">→</span></a><?php endif; ?>
       </div>
-      <ul class="trust reveal d4"><?php foreach ($hero['trust'] as $t): ?><li><?= h($t['text']) ?></li><?php endforeach; ?></ul>
+      <?php if (!empty($hero['trust'])): ?><ul class="trust"><?php foreach ($hero['trust'] as $t): ?><li><?= icon('check', 16) ?><?= h($t['text']) ?></li><?php endforeach; ?></ul><?php endif; ?>
     </div>
-    <div class="hero-card reveal d2" aria-hidden="true">
-      <span class="mbadge b1"><?= h($hero["mock_badge1"]) ?></span><span class="mbadge b2"><?= h($hero["mock_badge2"]) ?></span>
-      <div class="swot tilt">
-        <div class="swot-head"><span class="mono">SWOT ANALYSIS</span><span class="mono dim">Q3 Market Position</span></div>
-        <div class="swot-grid">
-          <div class="q s"><b>Strengths</b><i></i><i></i><i></i></div>
-          <div class="q w"><b>Weaknesses</b><i></i><i></i></div>
-          <div class="q o"><b>Opportunities</b><i></i><i></i><i></i></div>
-          <div class="q t"><b>Threats</b><i></i><i></i></div>
-        </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="stack" data-loop>
+        <div class="sc glass sc-3"><p class="sc-h">OKR Workshop <span>Q3 growth</span></p><div class="sc-g"><div><b>Objective</b><i></i><i style="width:60%"></i></div><div><b>Key result 1</b><i></i></div><div><b>Key result 2</b><i></i></div><div><b>Key result 3</b><i style="width:70%"></i></div></div></div>
+        <div class="sc glass sc-2"><p class="sc-h">SCQA Storytelling <span>Board update</span></p><div class="sc-g"><div><b>Situation</b><i></i></div><div><b>Complication</b><i></i><i style="width:50%"></i></div><div><b>Question</b><i></i></div><div><b>Answer</b><i></i></div></div></div>
+        <div class="sc glass sc-1"><p class="sc-h">SWOT Analysis <span>EU expansion</span></p><div class="sc-g"><div><b>Strengths</b><i></i><i style="width:70%"></i></div><div><b>Weaknesses</b><i></i></div><div><b>Opportunities</b><i></i><i style="width:55%"></i></div><div><b>Threats</b><i></i></div></div></div>
       </div>
+      <?php if ($hero['coach_tip'] !== ''): ?><div class="coach-tip glass"><span class="coach-dot"></span><span><b>AI coach</b> · “<?= h($hero['coach_tip']) ?>”</span></div><?php endif; ?>
     </div>
   </div>
 </section>
 
-<?php if ($B['stats'][1]): ?>
-<section class="stats"><div class="wrap stats-grid">
-  <?php foreach ($B['stats'][0]['items'] as $s): if (str_contains($s['value'], '[')) continue; ?>
-  <div class="stat reveal"><div class="stat-v" data-count="<?= h($s['value']) ?>"><?= h($s['value']) ?></div><div class="stat-l"><?= h($s['label']) ?></div></div>
-  <?php endforeach; ?>
-</div></section>
-<?php endif; ?>
-
-<?php if ($B['problem'][1]): $b = $B['problem'][0]; ?>
+<?php if ($S['problem'][1]): $b = $S['problem'][0]; ?>
 <section class="sec" id="problem"><div class="wrap">
-  <p class="eyebrow reveal"><?= h($b['eyebrow']) ?></p><h2 class="h2 reveal d1"><?= h($b['headline']) ?></h2>
-  <p class="sub reveal d2"><?= h($b["sub"]) ?></p>
-  <div class="grid g4"><?php foreach ($b['items'] as $i => $c): ?>
-    <article class="card reveal tilt" style="--i:<?= $i ?>"><span class="num mono">0<?= $i + 1 ?></span><h3><?= h($c['title']) ?></h3><p><?= h($c['body']) ?></p></article>
-  <?php endforeach; ?></div>
-</div></section>
-<?php endif; ?>
-
-<?php if ($B['solution'][1]): $b = $B['solution'][0]; ?>
-<section class="sec dark" id="solution"><div class="wrap">
-  <p class="eyebrow reveal"><?= h($b['eyebrow']) ?></p><h2 class="h2 reveal d1"><?= h($b['headline']) ?></h2>
-  <p class="sub reveal d2"><?= h($b["sub"]) ?></p>
-  <div class="grid g4"><?php foreach ($b['items'] as $c): ?>
-    <article class="card card-dark reveal tilt"><h3><?= h($c['title']) ?></h3><ul class="ticks"><?php foreach (lines($c['points']) as $p): ?><li><?= h($p) ?></li><?php endforeach; ?></ul></article>
-  <?php endforeach; ?></div>
-</div></section>
-<?php endif; ?>
-
-<?php if ($B['coach'][1]): $b = $B['coach'][0]; ?>
-<section class="sec" id="coach"><div class="wrap split">
-  <div>
-    <p class="badge reveal"><span class="dot"></span><?= h($b['badge']) ?></p>
-    <h2 class="h2 reveal d1"><?= h($b['headline']) ?></h2>
-    <p class="sub reveal d2"><?= h($b["sub"]) ?></p>
-    <ul class="ticks big reveal d2"><?php foreach (lines($b['points']) as $p): ?><li><?= h($p) ?></li><?php endforeach; ?></ul>
-    <a class="btn reveal d3" href="<?= h($b['cta_url']) ?>" data-track="cta_coach"><?= h($b['cta_label']) ?></a>
-  </div>
-  <div class="chat reveal d2" aria-hidden="true">
-    <?php foreach ($b['chat'] as $m): $you = ($m['who'] ?? 'bot') === 'user'; ?>
-    <div class="msg <?= $you ? 'you' : 'ai' ?>"><?php if (!$you): ?><span class="mono dim">AI Coach</span><?php endif; ?><?= h($m['text']) ?></div>
+  <p class="eyebrow reveal"><?= h($b['eyebrow']) ?></p>
+  <h2 class="h2 reveal"><?= h($b['headline']) ?></h2>
+  <p class="lead reveal"><?= h($b['sub']) ?></p>
+  <div class="problem-grid">
+    <?php foreach ($b['items'] as $i => $c): ?>
+    <article class="card reveal tilt"><span class="num"><?= sprintf('%02d', $i + 1) ?></span><h3><?= h($c['title']) ?></h3><p><?= h($c['body']) ?></p></article>
     <?php endforeach; ?>
   </div>
 </div></section>
 <?php endif; ?>
 
-<?php if ($B['how'][1]): $b = $B['how'][0]; ?>
-<section class="sec alt" id="how"><div class="wrap">
-  <p class="eyebrow reveal"><?= h($b['eyebrow']) ?></p><h2 class="h2 reveal d1"><?= h($b['headline']) ?></h2>
-  <ol class="steps"><?php foreach ($b['items'] as $i => $c): ?>
-    <li class="step reveal"><span class="step-n"><?= $i + 1 ?></span><div><h3><?= h($c['title']) ?></h3><p><?= h($c['body']) ?></p></div></li>
-  <?php endforeach; ?></ol>
-</div></section>
-<?php endif; ?>
-
-<?php if ($B['why'][1]): $b = $B['why'][0]; ?>
-<section class="sec" id="why"><div class="wrap">
-  <p class="eyebrow reveal"><?= h($b['eyebrow']) ?></p><h2 class="h2 reveal d1"><?= h($b['headline']) ?></h2>
-  <div class="grid g3"><?php foreach ($b['items'] as $c): ?>
-    <article class="card reveal tilt"><h3><?= h($c['title']) ?></h3><p><?= h($c['body']) ?></p></article>
-  <?php endforeach; ?></div>
-</div></section>
-<?php endif; ?>
-
-<?php if ($B['library'][1]): $b = $B['library'][0]; ?>
-<section class="sec dark" id="frameworks"><div class="wrap">
-  <p class="eyebrow reveal"><?= h($b['eyebrow']) ?></p><h2 class="h2 reveal d1"><?= h($b['headline']) ?></h2>
-  <p class="sub reveal d2"><?= h($b["sub"]) ?></p>
-  <div class="cats reveal"><?php foreach ($b['cats'] as $c): ?><span class="cat"><?= h($c['name']) ?> <b><?= h($c['count']) ?></b></span><?php endforeach; ?></div>
-  <div class="examples reveal"><?php foreach (lines($b['examples']) as $e): ?><span class="pill"><?= h($e) ?></span><?php endforeach; ?></div>
-</div></section>
-<?php endif; ?>
-
-<?php if ($B['social_proof'][1] && $B['social_proof'][0]['items']): $b = $B['social_proof'][0]; ?>
-<section class="sec" id="proof"><div class="wrap">
+<?php if ($S['how'][1]): $b = $S['how'][0]; ?>
+<section class="sec sec--soft" id="how"><div class="wrap">
+  <p class="eyebrow reveal"><?= h($b['eyebrow']) ?></p>
   <h2 class="h2 reveal"><?= h($b['headline']) ?></h2>
-  <div class="grid g3"><?php foreach ($b['items'] as $c): ?>
-    <figure class="card reveal"><blockquote><?= h($c['quote']) ?></blockquote><figcaption><?= h($c['name']) ?> · <?= h($c['role']) ?></figcaption></figure>
-  <?php endforeach; ?></div>
+  <ol class="steps reveal">
+    <?php foreach ($b['items'] as $i => $c): ?>
+    <li class="step"><span class="step-n"><?= $i + 1 ?></span><h3><?= h($c['title']) ?></h3><p><?= h($c['body']) ?></p></li>
+    <?php endforeach; ?>
+  </ol>
 </div></section>
 <?php endif; ?>
 
-<?php if ($B['pricing'][1]): $b = $B['pricing'][0]; ?>
-<section class="sec alt" id="pricing"><div class="wrap">
-  <p class="eyebrow reveal"><?= h($b['eyebrow']) ?></p><h2 class="h2 reveal d1"><?= h($b['headline']) ?></h2>
-  <p class="sub reveal d2"><?= h($b["sub"]) ?></p>
-  <div class="grid g3 pricing"><?php foreach ($b['plans'] as $p): ?>
-    <article class="plan reveal tilt <?= $p['featured'] ? 'featured' : '' ?>">
-      <?php if ($p['featured']): ?><span class="pop">Most popular</span><?php endif; ?>
-      <h3><?= h($p['name']) ?></h3>
-      <p class="pdesc"><?= h($p["desc"] ?? "") ?></p>
-      <div class="price<?= strlen($p['price']) > 5 ? ' long' : '' ?>"><?= h($p['price']) ?><small><?= h($p['unit']) ?></small></div>
-      <ul class="ticks"><?php foreach (lines($p['features']) as $f): ?><li><?= h($f) ?></li><?php endforeach; ?></ul>
-      <a class="btn <?= $p['featured'] ? '' : 'btn-ghost' ?>" href="<?= h($p['cta_url']) ?>" data-track="cta_plan_<?= h(slugify($p['name'])) ?>"><?= h($p['cta_label']) ?></a>
-    </article>
-  <?php endforeach; ?></div>
-  <p class="muted center reveal"><?= h($b['addons']) ?></p>
-  <div class="ent reveal"><div><h3><?= h($b['ent_title']) ?></h3><p><?= h($b['ent_body']) ?></p></div><a class="btn btn-ghost" href="<?= h($b['ent_cta_url']) ?>" data-track="cta_enterprise"><?= h($b['ent_cta_label']) ?></a></div>
-</div></section>
+<?php if ($S['library'][1]): $b = $S['library'][0];
+  $ex = array_values(array_filter(lines($b['examples']), fn($l) => !str_starts_with($l, '+'))); ?>
+<section class="sec" id="frameworks"><div class="wrap">
+  <div class="lib-head">
+    <div>
+      <p class="eyebrow reveal"><?= h($b['eyebrow']) ?></p>
+      <h2 class="h2 reveal"><?= h($b['headline']) ?></h2>
+      <p class="lead reveal"><?= h($b['sub']) ?></p>
+    </div>
+    <div class="lib-counts reveal">
+      <div><b data-count><?= h($b['count_frameworks']) ?></b><span>frameworks</span></div>
+      <div><b data-count><?= h($b['count_categories']) ?></b><span>categories</span></div>
+    </div>
+  </div>
+  <?php if (!empty($b['cats'])): ?><ul class="cats reveal"><?php foreach ($b['cats'] as $c): ?><li><?= h($c['name']) ?> <b><?= h($c['count']) ?></b></li><?php endforeach; ?></ul><?php endif; ?>
+</div>
+  <?php if ($ex): ?>
+  <div class="ticker" data-loop>
+    <div class="ticker-track"><?php foreach ($ex as $e): ?><span><?= h($e) ?></span><?php endforeach; ?></div>
+    <div class="ticker-track" aria-hidden="true"><?php foreach ($ex as $e): ?><span><?= h($e) ?></span><?php endforeach; ?></div>
+  </div>
+  <?php endif; ?>
+</section>
 <?php endif; ?>
-
-<?php if ($B['faq'][1]): $b = $B['faq'][0]; ?>
-<section class="sec" id="faq"><div class="wrap narrow">
-  <p class="eyebrow reveal"><?= h($b['eyebrow']) ?></p><h2 class="h2 reveal d1"><?= h($b['headline']) ?></h2>
-  <?php foreach ($b['items'] as $f): ?>
-  <details class="faq reveal"><summary><?= h($f['q']) ?></summary><p><?= h($f['a']) ?></p></details>
-  <?php endforeach; ?>
-</div></section>
-<?php endif; ?>
-
-<?php if ($B['cta'][1]): $b = $B['cta'][0]; ?>
-<section class="final"><div class="blueprint" aria-hidden="true"></div><div class="wrap center">
-  <h2 class="display reveal"><?= h($b['headline']) ?></h2>
-  <p class="lead reveal d1" style="margin:0 auto 32px"><?= h($b["sub"]) ?></p>
-  <a class="btn btn-lg magnetic reveal d1" href="<?= h($b['cta_url']) ?>" data-track="cta_final"><?= h($b['cta_label']) ?></a>
-</div></section>
-<?php endif; ?>
-<a class="sticky-cta" id="stickycta" href="<?= h($hero['cta_url']) ?>" data-track="cta_sticky">Start Free</a>
+<a class="sticky-cta" id="stickycta" href="<?= h($hero['cta_url']) ?>" data-track="cta_sticky"><?= h($hero['cta_label']) ?></a>
