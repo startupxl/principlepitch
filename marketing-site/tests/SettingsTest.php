@@ -61,7 +61,7 @@ test('admin settings screen: CSRF, audit, nav entry, no inline handlers', functi
     $src = file_get_contents(APP_DIR . '/admin/settings.php');
     foreach (['csrf_field()', 'csrf_check()', 'audit(', 'clean_settings(', 'set_setting('] as $needle) assert_contains($needle, $src);
     assert_contains("'settings' => 'Settings'", file_get_contents(APP_DIR . '/admin/_layout.php'));
-    assert_contains("'pages' => 'Legal pages'", file_get_contents(APP_DIR . '/admin/_layout.php'));
+    assert_contains("'pages' => 'Pages'", file_get_contents(APP_DIR . '/admin/_layout.php'));
     foreach (['admin/settings.php', 'admin/pages.php', 'admin/page.php', 'views/page.php', 'partials/layout.php'] as $f)
         assert_true(!preg_match('/\son[a-z]+\s*=/i', file_get_contents(APP_DIR . "/$f")), "inline event handler in $f");
 });

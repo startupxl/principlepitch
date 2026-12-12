@@ -13,11 +13,11 @@ test('css hidden states scoped to js', function () {
 test('reduced motion block present', function () {
     assert_true((bool)preg_match('/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[^@]*animation:\s*none/s', css()), 'reduced-motion block disables animations');
 });
-test('footer links only legal pages that exist', function () {
-    $h = render_home();
-    foreach (['/privacy', '/terms', '/cookies', '/accessibility'] as $p) assert_contains("href=\"$p\"", $h);
-    foreach (['/press', '/legal'] as $p) assert_not_contains("href=\"$p\"", $h);
-    assert_contains('id="cc-open"', $h);
+test('footer always links every essential page in the right column', function () {
+    $x = xp(render_home());
+    foreach (['about', 'contact'] as $p) assert_same(1, $x->query("//footer//div[h3='Company']/a[@href='/$p']")->length, "company/$p");
+    foreach (['privacy', 'terms', 'refunds', 'shipping', 'cookies', 'accessibility', 'credits'] as $p) assert_same(1, $x->query("//footer//div[h3='Legal']/a[@href='/$p']")->length, "legal/$p");
+    assert_contains('id="cc-open"', $x->document->saveHTML());
 });
 test('palette tokens', function () {
     foreach (['--accent:#444ce7', '--ink:#101828', '--bg:#ffffff'] as $t) assert_contains($t, str_replace(' ', '', css()));

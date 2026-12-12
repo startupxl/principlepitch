@@ -68,6 +68,9 @@ switch ($path) {
     case '/llms.txt':
         header('Content-Type: text/plain; charset=utf-8');
         echo llms_txt(); break;
+    case '/.well-known/security.txt':
+        header('Content-Type: text/plain; charset=utf-8');
+        echo security_txt(); break;
     case '/llms-full.txt':
         header('Content-Type: text/plain; charset=utf-8');
         echo llms_full_txt(); break;

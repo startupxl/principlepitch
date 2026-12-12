@@ -4,7 +4,7 @@
 const { chromium } = require('playwright-core');
 const AxeBuilder = require('@axe-core/playwright').default;
 const BASE = (process.argv[2] || 'http://127.0.0.1:8099').replace(/\/$/, '');
-const PATHS = ['/', '/privacy', '/terms', '/cookies', '/accessibility', '/thank-you', '/no-such-page'];
+const PATHS = ['/', '/about', '/contact', '/privacy', '/terms', '/refunds', '/shipping', '/cookies', '/accessibility', '/credits', '/thank-you', '/no-such-page'];
 
 (async () => {
   const b = await chromium.launch({ channel: 'chrome', headless: true });

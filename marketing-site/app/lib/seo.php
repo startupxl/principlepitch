@@ -199,3 +199,10 @@ function html_to_markdown_doc(string $html, string $body): string {
     $ld = isset($j[1]) ? json_encode(json_decode($j[1], true), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) : '';
     return markdown_doc($dec($t[1] ?? ''), $dec($d[1] ?? ''), $body, $ld ?: '');
 }
+
+/** /.well-known/security.txt (RFC 9116). */
+function security_txt(): string {
+    $u = base_url();
+    return "Contact: mailto:hello@principlepitch.com\nExpires: " . gmdate('Y-m-d\\TH:i:s\\Z', strtotime('+1 year')) . "\nPreferred-Languages: en\n"
+         . "Canonical: $u/.well-known/security.txt\nPolicy: $u/privacy\n";
+}

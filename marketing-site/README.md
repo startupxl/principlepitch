@@ -35,8 +35,9 @@ It writes `Claude outputs/principlepitch-com-YYYY-MM-DD.zip` and refuses to run 
    - **Social share image**, if you want something other than the built-in one.
    - **Company**: prefilled with Weekend Launchpad (OPC) Private Limited, https://wkndlp.com and its CIN (from wkndlp.com). It's the registered umbrella company,
      named only as the legal entity in the footer credit and structured data; contact, support and socials stay Principle Pitch's own. The legal pages name the company in their text, so edit those too if it ever changes.
-7. Admin → **Legal pages**: read the Privacy Policy, Terms of Service, Cookie Policy and Accessibility Statement. The launch copy is a
-   plain-language draft, not legal advice: have a lawyer review it, edit it there, and save. All four are linked in the footer.
+7. Admin → **Pages**: read the essential pages (About, Contact, Privacy Policy, Terms of Service, Refund & Cancellation, Shipping &
+   Delivery, Cookie Policy, Accessibility Statement, Credits & licences). The policy text is a plain-language draft, not legal advice:
+   have a lawyer review it, especially the refund policy, then edit and save. They're always linked in the footer.
 8. Delete `install.php` in File Manager (it's locked anyway, but there's no reason to keep it).
 9. Check it's live: open the homepage, `/privacy`, `/robots.txt`, `/sitemap.xml` and `/llms.txt`, and `/health` (should say `"status":"ok"`).
 
@@ -58,8 +59,12 @@ Things to know:
 - **Admin → Settings** holds the site name and address, analytics and Clarity IDs, search-engine verification, social profiles,
   the share image, and whether AI companies may train models on the site's text (off by default; AI search engines can still read and cite it).
   Every save is recorded in My account → Recent activity.
-- **Admin → Legal pages** edits `/privacy`, `/terms`, `/cookies` and `/accessibility` (Markdown: `## Heading`, `- list`, `**bold**`, `[link](https://…)`).
-  Untick Published to take a page down; it then leaves the footer and the sitemap. Each page keeps its last 10 saves.
+- **Admin → Pages** edits the essential pages: `/about`, `/contact`, `/privacy`, `/terms`, `/refunds`, `/shipping`, `/cookies`,
+  `/accessibility` and `/credits` (Markdown: `## Heading`, `- list`, `**bold**`, `` `code` ``, `[link](https://…)`).
+  They are **always live**: there's no switch to hide them, they're always in the footer and the sitemap, and if a page is saved
+  empty the launch copy shows. Each page keeps its last 10 saves. Payment providers (Razorpay, Stripe and others) check for the
+  contact, terms, privacy, refund and shipping pages when they review the site.
+- `/.well-known/security.txt` tells security researchers where to report a problem (hello@principlepitch.com).
   Keep the privacy wording in step with the "Is my data private?" FAQ answer.
 - `/robots.txt`, `/sitemap.xml`, `/llms.txt` and `/llms-full.txt` are generated from the live content, so they update by themselves.
   AI agents can also get any page as Markdown (`/index.md`, `/privacy.md`, … or by asking for `text/markdown`).

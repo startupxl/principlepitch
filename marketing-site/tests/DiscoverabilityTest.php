@@ -22,8 +22,9 @@ test('sitemap.xml: home and published legal pages, each with lastmod', function 
     assert_true($doc !== false, 'parses');
     assert_same(substr_count($x, '<loc>'), substr_count($x, '<lastmod>'), 'lastmod on every url');
     foreach (['http://localhost/', 'http://localhost/privacy', 'http://localhost/terms'] as $u) assert_contains("<loc>$u</loc>", $x);
+    assert_same(10, substr_count($x, '<loc>'), 'home + 9 essential pages');
     $draft = with_state([], [], ['terms' => ['published' => false]], fn() => sitemap_xml());
-    assert_not_contains('/terms</loc>', $draft);
+    assert_contains('/terms</loc>', $draft, 'essential pages stay in the sitemap');
 });
 
 test('llms.txt follows llmstxt.org and only says what the page says', function () {
@@ -71,19 +72,19 @@ test('Markdown document: frontmatter, body, then the JSON-LD from the HTML page'
 });
 
 test('llms-full.txt holds the homepage and every published page', function () {
-    $t = with_state([], [], ['accessibility' => ['published' => false]], fn() => llms_full_txt());
+    $t = with_state([], [], [], fn() => llms_full_txt());
     assert_true(str_starts_with($t, "# Principle Pitch\n\n> "), 'title then summary');
     assert_same(1, preg_match_all('/^# /m', $t), 'one top-level heading');
     foreach (['## Privacy Policy', '## Terms of Service', '## Cookie Policy', '#### Is my data private?'] as $n) assert_contains($n, $t);
-    assert_not_contains('## Accessibility Statement', $t);
+    foreach (['## Refund & Cancellation Policy', '## Shipping & Delivery Policy', '## About Principle Pitch', '## Credits & Licences'] as $n) assert_contains($n, $t);
 });
 
 test('Markdown URLs are routed and README.md stays blocked', function () {
     $ht = file_get_contents(ROOT_DIR . '/.htaccess');
-    $allow = strpos($ht, 'RewriteRule ^(index|privacy|terms|cookies|accessibility)\.md$ index.php [L]'); $deny = strpos($ht, 'RewriteRule \.(sql|log|md|json|lock)$ - [F,L]');
+    $allow = strpos($ht, 'RewriteRule ^[a-z-]+\.md$ index.php [L]'); $deny = strpos($ht, 'RewriteRule \.(sql|log|md|json|lock)$ - [F,L]');
     assert_true($allow !== false && $deny !== false && $allow < $deny, 'page .md allowed before the .md deny rule');
-    assert_contains('(index|privacy|terms|cookies|accessibility)', file_get_contents(ROOT_DIR . '/dev-router.php'));
-    assert_same(array_keys(page_defaults()), ['privacy', 'terms', 'cookies', 'accessibility'], 'htaccess list matches the pages');
+    assert_contains("#^/[a-z-]+\\.md$#", file_get_contents(ROOT_DIR . '/dev-router.php'));
+    foreach (array_keys(page_defaults()) as $slug) assert_true((bool)preg_match('/^[a-z-]+$/', $slug), "$slug matches the .md route");
     foreach (['wants_markdown()', "header('Vary: Accept')", "case '/llms-full.txt'", 'text/markdown'] as $n) assert_contains($n, file_get_contents(ROOT_DIR . '/index.php'));
     assert_same(1, xp(render_home())->query('//link[@rel="alternate" and @type="text/markdown" and @href="/index.md"]')->length);
     assert_same(1, xp(render_legal('privacy'))->query('//link[@rel="alternate" and @type="text/markdown" and @href="/privacy.md"]')->length);

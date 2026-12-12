@@ -69,8 +69,8 @@ $nav = [['#frameworks','Frameworks'],['#coach','AI Coach'],['#how','How It Works
   <div class="foot-grid">
     <div><a class="brand" href="/"><span>Principle<em>Pitch</em></span></a><p class="muted">Structure your thinking. Decide with clarity.</p></div>
     <div><h3>Product</h3><a href="/#frameworks">Frameworks</a><a href="/#coach">AI Coach</a><a href="/#how">How It Works</a><a href="/#pricing">Pricing</a></div>
-    <div><h3>Company</h3><a href="/#faq">FAQ</a><a href="mailto:hello@principlepitch.com">Contact</a><?php foreach ($sameAs as $sl): ?><a href="<?= h($sl) ?>" rel="me noopener" target="_blank"><?= h($social_label($sl)) ?></a><?php endforeach; ?></div>
-    <div><h3>Legal</h3><?php foreach ($legal as $lp): ?><a href="/<?= h($lp['slug']) ?>"><?= h($lp['nav']) ?></a><?php endforeach; ?><button type="button" class="linkbtn" id="cc-open">Cookie preferences</button></div>
+    <div><h3>Company</h3><?php foreach ($legal as $lp) if ($lp['group'] === 'company'): ?><a href="/<?= h($lp['slug']) ?>"><?= h($lp['nav']) ?></a><?php endif; ?><a href="/#faq">FAQ</a><?php foreach ($sameAs as $sl): ?><a href="<?= h($sl) ?>" rel="me noopener" target="_blank"><?= h($social_label($sl)) ?></a><?php endforeach; ?></div>
+    <div><h3>Legal</h3><?php foreach ($legal as $lp) if ($lp['group'] === 'legal'): ?><a href="/<?= h($lp['slug']) ?>"><?= h($lp['nav']) ?></a><?php endif; ?><button type="button" class="linkbtn" id="cc-open">Cookie preferences</button></div>
   </div>
   <p class="copy">© <?= date('Y') ?> <?= h($site) ?><?php if ($co['name'] !== ''): ?>, a product of <?php if ($co['url'] !== ''): ?><a class="inline" href="<?= h($co['url']) ?>"><?= h($co['name']) ?></a><?php else: ?><?= h($co['name']) ?><?php endif; ?><?php if ($co['cin'] !== ''): ?> (CIN <?= h($co['cin']) ?>)<?php endif; ?><?php endif; ?>. All rights reserved.</p>
 </footer>

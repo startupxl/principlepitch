@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /**
- * Simple pages (Privacy Policy, Terms) edited in Admin → Legal pages and stored in `items` (type 'page').
+ * Essential pages (about, contact, privacy, terms, refunds, shipping, cookies, accessibility, credits) edited in Admin → Pages and stored in `items` (type 'page').
  * The copy below is the launch default: it renders until the owner saves an edit. It is a plain-language draft
  * for legal review, not legal advice. Keep the privacy wording in line with the "Is my data private?" FAQ.
  */
@@ -9,7 +9,60 @@ const PAGE_DEFAULT_DATE = '2026-12-12';   // keep the company details in step wi
 
 function page_defaults(): array {
     return [
+        'about' => [
+            'group' => 'company',
+            'title' => 'About Principle Pitch',
+            'nav'   => 'About',
+            'desc'  => 'Principle Pitch is a workspace of 72+ structured-thinking frameworks that turns messy notes into decisions people say yes to. Who it is for and who runs it.',
+            'body'  => <<<'MD'
+**In short:** Principle Pitch is a workspace of 72+ proven frameworks, from SWOT to OKRs, that turns the mess in your head into a structure people say yes to. Every framework comes with a step-by-step guide, and on Pro and Team an AI coach walks you through every field.
+
+## What it does
+
+Big decisions rarely fail because the idea is bad. They fail because the thinking behind them never got an order. Principle Pitch gives that thinking an order: tell it what you're trying to do, and it points you to the frameworks that fit, such as deciding, persuading, diagnosing, prioritising or planning.
+
+Each framework is a guided workspace with editable fields and a "how to fill this out" guide. Scores, forecasts and recommendations are computed directly from what you enter, using fixed rules rather than AI guesses. On Pro and Team, an AI coach can explain any framework in plain English and help you with a field you're stuck on.
+
+## Who it's for
+
+Leaders, consultants, and sales, consulting and leadership teams who need to make a decision, write a plan or pitch an idea, and want the structure to be right the first time. You don't need to be a strategy expert: the frameworks are built for first-time users as much as seasoned consultants.
+
+## Your data
+
+Your workspaces are yours. We never use your data to train AI models. Read the [Privacy Policy](/privacy) for the details.
+
+## Who runs it
+
+Principle Pitch is an independent product. It operates under Weekend Launchpad (OPC) Private Limited, a company registered in India. Questions, ideas or feedback: [hello@principlepitch.com](mailto:hello@principlepitch.com).
+MD,
+        ],
+        'contact' => [
+            'group' => 'company',
+            'title' => 'Contact Principle Pitch',
+            'nav'   => 'Contact',
+            'desc'  => 'How to reach Principle Pitch: support and account questions, privacy and grievance requests, and sales for Team and Enterprise plans.',
+            'body'  => <<<'MD'
+**In short:** Email [hello@principlepitch.com](mailto:hello@principlepitch.com) for anything about your account, billing, privacy or the product. For Team and Enterprise plans, email [sales@principlepitch.com](mailto:sales@principlepitch.com).
+
+## Support, account and billing
+
+[hello@principlepitch.com](mailto:hello@principlepitch.com). Send it from the email address on your account, and include a screenshot if something isn't working.
+
+## Privacy and grievances
+
+Requests about your personal data (access, correction, deletion or a complaint) go to [hello@principlepitch.com](mailto:hello@principlepitch.com), handled by the company's director as our grievance contact. See the [Privacy Policy](/privacy) for your rights.
+
+## Sales
+
+Team plans, Enterprise pricing and volume discounts: [sales@principlepitch.com](mailto:sales@principlepitch.com).
+
+## Company details
+
+Principle Pitch operates under Weekend Launchpad (OPC) Private Limited, a one person company registered in Tamil Nadu, India (CIN U72200TN2021OPC145130).
+MD,
+        ],
         'privacy' => [
+            'group' => 'legal',
             'title' => 'Privacy Policy',
             'nav'   => 'Privacy Policy',
             'desc'  => 'How Principle Pitch handles your data: what we collect, why, who processes it and your choices. Your workspaces are never used to train AI models.',
@@ -59,6 +112,8 @@ We keep your account and workspaces while your account is open. If you ask us to
 
 Depending on where you live (for example under India's Digital Personal Data Protection Act, 2023, the GDPR in the EU and UK, or California's CCPA), you can ask to access, correct, export or delete your personal data, or object to how we use it. Email [hello@principlepitch.com](mailto:hello@principlepitch.com). You can also complain to your local data protection authority.
 
+**India (Digital Personal Data Protection Act, 2023):** you can access, correct and erase your data, withdraw consent, and nominate someone to exercise your rights. Our grievance contact is the company's director, at [hello@principlepitch.com](mailto:hello@principlepitch.com). If you're not satisfied with our answer, you can complain to the Data Protection Board of India.
+
 ## Children
 
 Principle Pitch isn't meant for children under 16, and we don't knowingly collect their data.
@@ -73,6 +128,7 @@ If we change this policy, we'll update the date at the top. For significant chan
 MD,
         ],
         'terms' => [
+            'group' => 'legal',
             'title' => 'Terms of Service',
             'nav'   => 'Terms of Service',
             'desc'  => 'The terms for using Principle Pitch: your account, plans and billing, AI features on paid plans, your content, acceptable use and liability.',
@@ -92,7 +148,7 @@ Keep your sign-in details safe and give accurate information. You're responsible
 - **Free** costs nothing and doesn't include AI features.
 - **Pro** and **Team** are paid subscriptions, billed in advance for each billing period at the prices shown in our [pricing section](/#pricing).
 - AI-assist allowances reset each billing cycle. Add-on packs are available on Pro and Team.
-- You can cancel at any time from your account settings. Cancelling stops future renewals.
+- You can cancel at any time from your account settings. Cancelling stops future renewals. Refunds are covered by our [Refund & Cancellation Policy](/refunds).
 - We'll tell you before a price change affects your subscription.
 
 ## AI features
@@ -119,9 +175,9 @@ You can stop using Principle Pitch and cancel at any time. We may suspend or clo
 
 Principle Pitch is provided "as is". As far as the law allows, we aren't liable for indirect or consequential losses, and our total liability for any claim is limited to what you paid us in the 12 months before it. Nothing in these terms limits liability that the law doesn't allow us to limit.
 
-## Governing law
+## Law and disputes
 
-These terms are governed by the laws of India.
+These terms are governed by the laws of India, and the courts of India have jurisdiction, unless the law where you live gives you the right to bring a claim locally.
 
 ## Changes to these terms
 
@@ -132,7 +188,72 @@ We may update these terms. We'll change the date at the top, and we'll tell acco
 Questions about these terms: [hello@principlepitch.com](mailto:hello@principlepitch.com).
 MD,
         ],
+        'refunds' => [
+            'group' => 'legal',
+            'title' => 'Refund & Cancellation Policy',
+            'nav'   => 'Refunds & cancellation',
+            'desc'  => 'How to cancel a Principle Pitch Pro or Team plan, what happens when you do, and when we refund a payment, including billing mistakes.',
+            'body'  => <<<'MD'
+**In short:** You can cancel a paid plan at any time, and you keep its features until the end of the period you've paid for. If we charge you by mistake, we refund it in full. Other payments for a period that has already started aren't refunded, unless the law requires it.
+
+## The Free plan
+
+The Free plan costs nothing, so there's nothing to cancel or refund.
+
+## Cancelling Pro or Team
+
+- Cancel at any time from your account settings. You don't need to contact us.
+- Cancelling stops the next renewal. You keep Pro or Team features, including AI features, until the end of the billing period you've already paid for.
+- On Team, the account admin manages the subscription and its seats.
+
+## When we refund
+
+We refund the full amount if:
+
+- you were charged twice for the same period,
+- you were charged after you cancelled, or
+- you were charged the wrong amount.
+
+Ask within 30 days of the charge. We may also refund in other cases where the law where you live gives you that right.
+
+## What isn't refunded
+
+Apart from the cases above, subscription payments aren't refunded for a billing period that has started, including if you cancel part-way through or don't use the service. AI-assist add-on packs aren't refunded once any of their actions have been used.
+
+## How to ask for a refund
+
+Email [hello@principlepitch.com](mailto:hello@principlepitch.com) from your account's email address, with the date and amount of the charge. Approved refunds go back to the payment method you used. How long they take to show depends on your bank or card provider.
+
+## Price changes
+
+We'll tell you before a price change affects your subscription, so you can cancel first if you prefer.
+MD,
+        ],
+        'shipping' => [
+            'group' => 'legal',
+            'title' => 'Shipping & Delivery Policy',
+            'nav'   => 'Shipping & delivery',
+            'desc'  => 'Principle Pitch is an online software service: nothing is shipped. How and when you get access to the Free, Pro and Team plans after you sign up.',
+            'body'  => <<<'MD'
+**In short:** Principle Pitch is online software. Nothing is shipped to you, and there are no shipping charges. You get access in your browser as soon as you sign up, or as soon as your payment is confirmed for a paid plan.
+
+## How you get Principle Pitch
+
+- **Free plan:** available as soon as you create an account at [app.principlepitch.com](https://app.principlepitch.com/signup).
+- **Pro and Team:** paid features, including AI features, unlock on your account once your payment is confirmed.
+- **Team seats:** people you invite get access when they accept the invitation.
+
+## Where it's available
+
+Anywhere with an internet connection and a modern web browser. There's nothing to download or install.
+
+## If something doesn't arrive
+
+If you've paid and your plan's features haven't unlocked, email [hello@principlepitch.com](mailto:hello@principlepitch.com) from your account's email address with the date of the payment, and we'll sort it out. See also our [Refund & Cancellation Policy](/refunds).
+MD,
+        ],
         'cookies' => [
+            'group' => 'legal',
             'title' => 'Cookie Policy',
             'nav'   => 'Cookie policy',
             'desc'  => 'Which cookies and similar storage principlepitch.com uses, why, and how to change your choice. No analytics load until you click Accept.',
@@ -172,6 +293,7 @@ This website is run by Principle Pitch, a product of Weekend Launchpad (OPC) Pri
 MD,
         ],
         'accessibility' => [
+            'group' => 'legal',
             'title' => 'Accessibility Statement',
             'nav'   => 'Accessibility',
             'desc'  => 'How we make principlepitch.com usable for everyone, the standard we aim for (WCAG 2.2 AA), and how to tell us about a barrier you find.',
@@ -200,29 +322,57 @@ This statement covers this website. The app at app.principlepitch.com is a separ
 Email [hello@principlepitch.com](mailto:hello@principlepitch.com) with the page address and what went wrong. If you need information from this site in another format, ask and we'll help.
 MD,
         ],
+        'credits' => [
+            'group' => 'legal',
+            'title' => 'Credits & Licences',
+            'nav'   => 'Credits & licences',
+            'desc'  => 'Font licences, trademark notices and credits for the Principle Pitch website, including the frameworks named on it and the tools it uses.',
+            'body'  => <<<'MD'
+**In short:** The fonts on this site are open-source and self-hosted. The frameworks we name belong to their creators, and the Principle Pitch name, logo and text are ours.
+
+## Typefaces
+
+- **Inter**, by Rasmus Andersson and the Inter Project Authors, and **IBM Plex Mono**, by IBM. Both are licensed under the [SIL Open Font License 1.1](https://openfontlicense.org). We host the font files on this site; the full licence text is in [/assets/fonts/LICENSES-OFL.txt](/assets/fonts/LICENSES-OFL.txt).
+
+## Icons and images
+
+The icons, illustrations and social image on this site were made for Principle Pitch. No stock photos are used.
+
+## Frameworks and trademarks
+
+SWOT, OKR, Porter's Five Forces, the McKinsey 7S model, the Balanced Scorecard, RICE, the Eisenhower Matrix, the Pyramid Principle and the other frameworks named on this site were created by their authors and are widely taught business methods. Some of their names may be trademarks of their owners. Principle Pitch isn't affiliated with or endorsed by any of them. Google Analytics and Microsoft Clarity are trademarks of Google and Microsoft.
+
+## Principle Pitch
+
+The Principle Pitch name, logo, website text and product are © Weekend Launchpad (OPC) Private Limited. All rights reserved. See our [Terms of Service](/terms).
+MD,
+        ],
     ];
 }
 
 /**
  * A simple page: saved row (items, type 'page') over the launch default.
- * @return array{slug:string,title:string,nav:string,desc:string,body:string,updated:string,published:bool,saved:bool}|null
+ * @return array{slug:string,group:string,title:string,nav:string,desc:string,body:string,updated:string,published:bool,saved:bool}|null
  */
 function site_page(string $slug): ?array {
     $def = page_defaults()[$slug] ?? null;
     if (!$def) return null;
-    $p = ['slug' => $slug, 'title' => $def['title'], 'nav' => $def['nav'], 'desc' => $def['desc'], 'body' => $def['body'],
+    $p = ['slug' => $slug, 'group' => $def['group'], 'title' => $def['title'], 'nav' => $def['nav'], 'desc' => $def['desc'], 'body' => $def['body'],
           'updated' => PAGE_DEFAULT_DATE, 'published' => true, 'saved' => false];
     $test = $GLOBALS['PP_TEST_PAGES'][$slug] ?? null;   // test hook: acts as a saved DB row
-    if ($test !== null) return array_replace($p, $test, ['saved' => true]);
+    if ($test !== null) return array_replace($p, array_filter($test, fn($v) => $v !== ''), ['saved' => true, 'published' => true]);
     try {
         $row = q("SELECT title,summary,body,status,updated_at FROM items WHERE type='page' AND slug=?", [$slug])->fetch();
-        if ($row) $p = array_replace($p, ['title' => $row['title'], 'desc' => (string)$row['summary'], 'body' => (string)$row['body'],
-            'updated' => substr((string)$row['updated_at'], 0, 10), 'published' => $row['status'] === 'published', 'saved' => true]);
+        if ($row) $p = array_replace($p, array_filter(['title' => trim((string)$row['title']), 'desc' => trim((string)$row['summary']), 'body' => trim((string)$row['body'])], 'strlen'),
+            ['updated' => substr((string)$row['updated_at'], 0, 10), 'saved' => true]);
     } catch (Throwable $e) {}
     return $p;
 }
 
-/** Published simple pages, in footer order. */
+/**
+ * Essential pages: always published, always in the footer and sitemap. The admin can edit their text but not hide them,
+ * and blank saved text falls back to the launch copy. Every site Rabbit ships has this set (see README).
+ */
 function published_pages(): array {
     return array_values(array_filter(array_map('site_page', array_keys(page_defaults())), fn($p) => $p && $p['published']));
 }

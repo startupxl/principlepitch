@@ -18,29 +18,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $d = ['title' => mb_substr(trim(preg_replace('/\s+/', ' ', (string)($_POST['title'] ?? ''))), 0, 120),
               'desc' => mb_substr(trim(preg_replace('/\s+/', ' ', (string)($_POST['desc'] ?? ''))), 0, 300),
               'body' => mb_substr(trim(str_replace("\r\n", "\n", (string)($_POST['body'] ?? ''))), 0, 60000),
-              'published' => !empty($_POST['published'])];
+              'published' => true];
         if ($d['title'] === '') $err['title'] = 'Enter a title.';
-        if ($d['body'] === '') $err['body'] = 'The page needs some text.';
+        if ($d['body'] === '') $err['body'] = 'The page needs some text (or use Reset to launch copy).';
         if (!$err) { save_page($s, $d); flash('Saved.'); go("/admin/?p=page&s=$s"); }
     } elseif ($act === 'restore') {
         $r = q('SELECT data FROM revisions WHERE id=? AND kind=? AND ref=?', [(int)($_POST['rev'] ?? 0), 'page', $s])->fetch();
-        if ($r) { save_page($s, json_decode($r['data'], true) + ['published' => true]); flash('Revision restored.'); }
+        if ($r) { save_page($s, ['published' => true] + json_decode($r['data'], true)); flash('Revision restored.'); }
         go("/admin/?p=page&s=$s");
     } elseif ($act === 'reset') {
-        save_page($s, ['title' => $def['title'], 'desc' => $def['desc'], 'body' => $def['body'], 'published' => site_page($s)['published']]);
+        save_page($s, ['title' => $def['title'], 'desc' => $def['desc'], 'body' => $def['body'], 'published' => true]);
         flash('Reset to the launch copy.'); go("/admin/?p=page&s=$s");
     }
 }
 $pg = site_page($s);
-$v = $err ? ['title' => $d['title'], 'desc' => $d['desc'], 'body' => $d['body'], 'published' => $d['published']] : $pg;
+$v = $err ? ['title' => $d['title'], 'desc' => $d['desc'], 'body' => $d['body']] : $pg;
 $dl = mb_strlen($v['desc']);
 $revs = q('SELECT id,data,created_at FROM revisions WHERE kind=? AND ref=? ORDER BY id DESC', ['page', $s])->fetchAll();
 ?>
-<p><a href="/admin/?p=pages">← Legal pages</a></p>
+<p><a href="/admin/?p=pages">← Pages</a></p>
 <h1><?= h($pg['title']) ?></h1>
 <?php if ($err): ?><p class="err" role="alert">Nothing was saved: <?= h(implode(' ', $err)) ?></p><?php endif; ?>
 <form method="post" class="editor"><?= csrf_field() ?><input type="hidden" name="act" value="save">
-<label class="chk" for="pg_pub"><input id="pg_pub" type="checkbox" name="published" value="1"<?= $v['published'] ? ' checked' : '' ?>> <span>Published (linked in the footer and listed in the sitemap)</span></label>
+<p class="muted">This is an essential page: it's always live, linked in the footer and listed in the sitemap. You can edit the text, but not hide it. If you save it empty, the launch copy is shown.</p>
 <label class="fld" for="pg_title"><span>Title</span><input id="pg_title" type="text" name="title" value="<?= h($v['title']) ?>" required></label>
 <label class="fld" for="pg_desc"><span>Search description</span><textarea id="pg_desc" name="desc" rows="2" aria-describedby="pg_desc_h"><?= h($v['desc']) ?></textarea></label>
 <p class="muted help" id="pg_desc_h">Shown under the title in Google. Aim for 110–160 characters (now <?= $dl ?>).</p>
@@ -54,7 +54,7 @@ $revs = q('SELECT id,data,created_at FROM revisions WHERE kind=? AND ref=? ORDER
 <?php if (!$revs): ?><p class="muted">No saved revisions yet. The last 10 saves are kept.</p><?php else: ?>
 <table class="tbl"><tr><th>Saved</th><th>Changed vs current</th><th></th></tr>
 <?php foreach ($revs as $r): $d = json_decode($r['data'], true); $chg = [];
-  foreach (['title' => 'Title', 'desc' => 'Search description', 'body' => 'Page text', 'published' => 'Published'] as $k => $l) if (json_encode($d[$k] ?? null) !== json_encode($pg[$k])) $chg[] = $l; ?>
+  foreach (['title' => 'Title', 'desc' => 'Search description', 'body' => 'Page text'] as $k => $l) if (json_encode($d[$k] ?? null) !== json_encode($pg[$k])) $chg[] = $l; ?>
 <tr><td><?= h($r['created_at']) ?></td><td><?= $chg ? h(implode(', ', $chg)) : '<span class="muted">same as current</span>' ?></td>
 <td><?php if ($chg): ?><form method="post" class="inlineform"><?= csrf_field() ?><input type="hidden" name="act" value="restore"><input type="hidden" name="rev" value="<?= (int)$r['id'] ?>"><button class="btn sm ghost">Restore</button></form><?php endif; ?></td></tr>
 <?php endforeach; ?></table><?php endif; ?>

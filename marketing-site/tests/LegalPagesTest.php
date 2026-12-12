@@ -31,16 +31,18 @@ test('terms page renders and says the Free plan has no AI features', function ()
     assert_true($x->query('//main//a[@href="mailto:hello@principlepitch.com"]')->length >= 1, 'mailto links render');
 });
 
-test('saved page text is escaped and drafts disappear', function () {
+test('saved page text is escaped; essential pages can never be hidden or blanked', function () {
     $h = render_legal('privacy', ['privacy' => ['body' => "## Hi\n\n<script>alert(1)</script> [x](javascript:alert(1))", 'updated' => '2027-01-05']]);
     assert_not_contains('<script>alert(1)', $h);
     assert_not_contains('href="javascript:', $h);
     assert_contains('5 January 2027', $h);
-    assert_same(null, render_legal('privacy', ['privacy' => ['published' => false]]), 'draft 404s');
-    $home = render_home([], null, ['privacy' => ['published' => false]]);
-    assert_not_contains('href="/privacy"', $home);
-    assert_contains('href="/terms"', $home);
+    assert_true(render_legal('privacy', ['privacy' => ['published' => false]]) !== null, 'a saved draft flag is ignored');
+    assert_contains('Who we are', render_legal('privacy', ['privacy' => ['body' => '', 'title' => '']]), 'blank text falls back to the launch copy');
+    assert_contains('href="/privacy"', render_home([], null, ['privacy' => ['published' => false]]));
     assert_same(null, render_legal('press'), 'unknown slug 404s');
+    $src = file_get_contents(APP_DIR . '/admin/page.php');
+    assert_not_contains('name="published"', $src, 'no hide switch in the editor');
+    assert_not_contains("'published' => !empty", $src);
 });
 
 test('index.php routes simple pages, llms.txt and the generated files', function () {
@@ -59,7 +61,7 @@ test('every simple page renders with one h1, unique title and a good description
         $titles[] = $t;
     }
     assert_same(count($titles), count(array_unique($titles)), 'titles unique');
-    assert_same(['privacy', 'terms', 'cookies', 'accessibility'], array_keys(page_defaults()));
+    assert_same(['about', 'contact', 'privacy', 'terms', 'refunds', 'shipping', 'cookies', 'accessibility', 'credits'], array_keys(page_defaults()));
 });
 
 test('cookie policy names the real storage keys', function () {
@@ -86,6 +88,38 @@ test('legal pages name the company behind Principle Pitch', function () {
     assert_contains('These terms are between you and Principle Pitch ("we", "us")', $terms);
     assert_contains('Principle Pitch ("we", "us") runs this website', $priv);
     foreach ([$priv, $terms] as $t) assert_not_contains('"Weekend Launchpad", "we"', $t, 'the brand, not the umbrella company, is "we"');
-    assert_contains('These terms are governed by the laws of India.', $terms);
+    assert_contains('These terms are governed by the laws of India, and the courts of India have jurisdiction', $terms);
     foreach (['privacy', 'terms', 'cookies'] as $slug) assert_contains(COMPANY_DEFAULTS['company_name'], page_defaults()[$slug]['body'], $slug);
+});
+
+test('refund, shipping, contact and about pages say what a payment provider looks for', function () {
+    $t = fn($slug) => squish(visible_text(xp(render_legal($slug))->query('//main')->item(0)));
+    $r = $t('refunds');
+    foreach (['cancel a paid plan at any time', 'charged twice', 'charged after you cancelled', 'Ask within 30 days', 'back to the payment method'] as $n) assert_contains($n, $r);
+    $sh = $t('shipping');
+    foreach (['Nothing is shipped', 'no shipping charges', 'once your payment is confirmed'] as $n) assert_contains($n, $sh);
+    $c = $t('contact');
+    foreach (['hello@principlepitch.com', 'sales@principlepitch.com', 'grievance contact', 'CIN U72200TN2021OPC145130'] as $n) assert_contains($n, $c);
+    assert_contains('on Pro and Team an AI coach', $t('about'), 'about keeps AI paid-only');
+    assert_contains('/refunds', page_defaults()['terms']['body'], 'terms link the refund policy');
+    assert_contains('Data Protection Board of India', $t('privacy'));
+    assert_contains('the courts of India have jurisdiction', $t('terms'));
+});
+
+test('credits page and font licence file match the fonts actually shipped', function () {
+    $lic = file_get_contents(ROOT_DIR . '/assets/fonts/LICENSES-OFL.txt');
+    foreach (glob(ROOT_DIR . '/assets/fonts/*.woff2') as $f) {
+        $fam = str_contains(basename($f), 'inter') ? 'Inter' : (str_contains(basename($f), 'plex') ? 'IBM Plex Mono' : basename($f));
+        assert_contains("== $fam", $lic, basename($f));
+        assert_contains($fam, page_defaults()['credits']['body'], basename($f));
+    }
+    assert_contains('SIL OPEN FONT LICENSE Version 1.1', $lic);
+});
+
+test('security.txt follows RFC 9116', function () {
+    require_once APP_DIR . '/lib/seo.php';
+    $t = with_state([], [], [], fn() => security_txt());
+    assert_true((bool)preg_match('/^Contact: mailto:hello@principlepitch\.com$/m', $t), 'contact');
+    assert_true((bool)preg_match('/^Expires: \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/m', $t), 'expires');
+    assert_contains("case '/.well-known/security.txt'", file_get_contents(ROOT_DIR . '/index.php'));
 });
