@@ -24,12 +24,13 @@ $nav = [['#frameworks','Frameworks'],['#coach','AI Coach'],['#how','How It Works
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website"><meta property="og:site_name" content="<?= h($site) ?>">
 <meta property="og:title" content="<?= h($page_title) ?>"><meta property="og:description" content="<?= h($page_desc) ?>">
-<meta property="og:url" content="<?= h($canon) ?>"><meta property="og:image" content="<?= h($og) ?>">
+<meta property="og:url" content="<?= h($canon) ?>"><meta property="og:image" content="<?= h($og) ?>"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <?php foreach (['google_verify' => 'google-site-verification', 'bing_verify' => 'msvalidate.01'] as $k => $n): if ($v = setting($k)): ?>
 <meta name="<?= $n ?>" content="<?= h($v) ?>">
 <?php endif; endforeach; ?>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/assets/site.webmanifest">
 <link rel="preload" href="<?= asset('assets/fonts/inter-latin-wght-normal.woff2') ?>" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= asset('assets/css/site.css') ?>">
@@ -52,7 +53,7 @@ $nav = [['#frameworks','Frameworks'],['#coach','AI Coach'],['#how','How It Works
 <footer class="foot">
   <div class="foot-grid">
     <div><a class="brand" href="/"><span>Principle<em>Pitch</em></span></a><p class="muted">Structure your thinking. Decide with clarity.</p></div>
-    <div><h4>Product</h4><a href="/#frameworks">Frameworks</a><a href="/#how">How It Works</a><a href="/#pricing">Pricing</a></div>
+    <div><h4>Product</h4><a href="/#frameworks">Frameworks</a><a href="/#coach">AI Coach</a><a href="/#how">How It Works</a><a href="/#pricing">Pricing</a></div>
     <div><h4>Company</h4><a href="/#faq">FAQ</a><a href="mailto:hello@principlepitch.com">Contact</a></div>
     <div><h4>Privacy</h4><button type="button" class="linkbtn" id="cc-open">Cookie preferences</button></div>
   </div>

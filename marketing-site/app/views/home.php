@@ -9,8 +9,8 @@ foreach (['hero', 'problem', 'demo', 'picker', 'coach', 'how', 'library', 'socia
 $faq_items = $S['faq'][1] ? array_values(array_filter($S['faq'][0]['items'] ?? [], fn($f) => trim((string)($f['q'] ?? '')) !== '' && trim((string)($f['a'] ?? '')) !== '')) : [];
 $faq_ld = $faq_items ? ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']]], $faq_items)] : null;
 
-$page_title = 'Principle Pitch — Structure Your Thinking with 72+ Proven Frameworks';
-$page_desc = 'Turn scattered thinking into structured, persuasive decisions. 72+ proven frameworks and a built-in AI coach, free to start.';
+$page_title = 'Principle Pitch: 72+ frameworks with an AI coach';
+$page_desc = 'Turn messy notes into a decision people say yes to. 72+ proven frameworks for strategy, pitches and plans, each with an AI coach. Free to start.';
 $extra_css = ['assets/css/home.css'];
 $extra_js = ['assets/js/home.js'];
 $offers_ld = [];
