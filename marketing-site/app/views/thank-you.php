@@ -1,0 +1,1 @@
+<section class="center-page"><p class="eyebrow">Thank you</p><h1 class="display">Message <em>received.</em></h1><p class="lead">We'll be in touch soon.</p><a class="btn" href="/">Back to home</a></section>

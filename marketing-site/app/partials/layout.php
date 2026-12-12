@@ -1,0 +1,66 @@
+<?php
+$site = setting('site_name', 'Principle Pitch');
+$url = base_url();
+$canon = $url . ($path === '/' ? '/' : $path);
+$og = setting('og_image', $url . '/assets/img/og.png');
+$sameAs = array_values(array_filter((array)setting('socials', [])));
+$graph = [
+  ['@type' => 'Organization', '@id' => $url . '/#org', 'name' => $site, 'url' => $url, 'logo' => $url . '/assets/img/icon-512.png', 'sameAs' => $sameAs],
+  ['@type' => 'WebSite', '@id' => $url . '/#site', 'url' => $url, 'name' => $site, 'publisher' => ['@id' => $url . '/#org']],
+  ['@type' => 'SoftwareApplication', 'name' => $site, 'applicationCategory' => 'BusinessApplication', 'operatingSystem' => 'Web', 'url' => $url,
+   'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD']],
+];
+if (!empty($faq_ld)) $graph[] = $faq_ld;
+$nav = [['#frameworks','Frameworks'],['#coach','AI Coach'],['#how','How It Works'],['#pricing','Pricing'],['#faq','FAQ']];
+?><!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><?= h($page_title) ?></title>
+<meta name="description" content="<?= h($page_desc) ?>">
+<meta name="robots" content="<?= h($robots) ?>">
+<link rel="canonical" href="<?= h($canon) ?>">
+<meta name="theme-color" content="#041627">
+<meta property="og:type" content="website"><meta property="og:site_name" content="<?= h($site) ?>">
+<meta property="og:title" content="<?= h($page_title) ?>"><meta property="og:description" content="<?= h($page_desc) ?>">
+<meta property="og:url" content="<?= h($canon) ?>"><meta property="og:image" content="<?= h($og) ?>">
+<meta name="twitter:card" content="summary_large_image">
+<?php foreach (['google_verify' => 'google-site-verification', 'bing_verify' => 'msvalidate.01'] as $k => $n): if ($v = setting($k)): ?>
+<meta name="<?= $n ?>" content="<?= h($v) ?>">
+<?php endif; endforeach; ?>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/assets/site.webmanifest">
+<link rel="preload" href="<?= asset('assets/fonts/inter-latin-wght-normal.woff2') ?>" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<?= asset('assets/fonts/instrument-serif-latin-400-normal.woff2') ?>" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="<?= asset('assets/css/site.css') ?>">
+<script type="application/ld+json" nonce="<?= nonce() ?>"><?= json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+</head>
+<body class="js-off">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="<?= h($site) ?> home"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 4 9v8c0 6 5 10 12 12 7-2 12-6 12-12V9z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 9v14M10 14h12M12 19h8" stroke="#3E7CFF" stroke-width="1.6"/></svg><span>Principle<em>Pitch</em></span></a>
+  <nav class="nav-links" aria-label="Primary" id="navlinks">
+    <?php foreach ($nav as [$href, $label]): ?><a href="/<?= h($href) ?>"><?= h($label) ?></a><?php endforeach; ?>
+  </nav>
+  <div class="nav-cta"><a class="link" href="https://app.principlepitch.com/login">Log In</a><a class="btn btn-sm" href="https://app.principlepitch.com/signup" data-track="cta_nav">Start Free</a></div>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><span></span><span></span></button>
+</header>
+<main id="main"><?= $content ?></main>
+<footer class="foot">
+  <div class="foot-grid">
+    <div><a class="brand" href="/"><span>Principle<em>Pitch</em></span></a><p class="muted">Structure your thinking. Decide with clarity.</p></div>
+    <div><h4>Product</h4><a href="/#frameworks">Frameworks</a><a href="/#how">How It Works</a><a href="/#pricing">Pricing</a></div>
+    <div><h4>Company</h4><a href="/#faq">FAQ</a><a href="mailto:hello@principlepitch.com">Contact</a></div>
+    <div><h4>Legal</h4><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="/cookies">Cookie policy</a><a href="/accessibility">Accessibility</a><button type="button" class="linkbtn" id="cc-open">Cookie preferences</button></div>
+  </div>
+  <p class="copy">© <?= date('Y') ?> <?= h($site) ?>. All rights reserved.</p>
+</footer>
+<div class="consent" id="consent" role="dialog" aria-label="Cookie preferences" hidden>
+  <p>We use optional analytics cookies to improve the site. Nothing loads until you choose.</p>
+  <div><button class="btn btn-sm btn-ghost" id="cc-reject" type="button">Reject</button><button class="btn btn-sm" id="cc-accept" type="button">Accept</button></div>
+</div>
+<script nonce="<?= nonce() ?>">window.PP={ga:<?= json_encode((string)setting('ga4_id', '')) ?>,clarity:<?= json_encode((string)setting('clarity_id', '')) ?>,nonce:<?= json_encode(nonce()) ?>};window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});</script>
+<script src="<?= asset('assets/js/site.js') ?>" defer></script>
+</body>
+</html>

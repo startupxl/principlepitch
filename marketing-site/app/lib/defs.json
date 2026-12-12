@@ -1,0 +1,739 @@
+{
+ "home": {
+  "hero": {
+   "label": "Hero",
+   "fields": {
+    "badge": [
+     "text",
+     "Badge",
+     "For leaders, consultants & sales teams"
+    ],
+    "headline": [
+     "text",
+     "Headline",
+     "Turn scattered thinking into structured, persuasive decisions."
+    ],
+    "sub": [
+     "textarea",
+     "Sub-headline",
+     "Principle Pitch gives you 72+ proven frameworks — SWOT, OKRs, Porter's Five Forces, SCQA, RACI, and more — with an AI coach built into every one. Never used a framework before? It explains what it is, why it fits your situation, and walks you through filling it out. Every score and forecast is still computed straight from your own data — the AI teaches, it doesn't decide for you."
+    ],
+    "cta_label": [
+     "text",
+     "Primary CTA label",
+     "Start Free — No Credit Card Required"
+    ],
+    "cta_url": [
+     "url",
+     "Primary CTA URL",
+     "https://app.principlepitch.com/signup"
+    ],
+    "cta2_label": [
+     "text",
+     "Secondary CTA label",
+     "Explore the Framework Library"
+    ],
+    "cta2_url": [
+     "url",
+     "Secondary CTA URL",
+     "#frameworks"
+    ],
+    "trust": [
+     "repeater",
+     "Trust bullets",
+     {
+      "text": [
+       "text",
+       "Text",
+       ""
+      ]
+     },
+     [
+      {
+       "text": "72+ proven frameworks"
+      },
+      {
+       "text": "AI coach teaches as you go"
+      },
+      {
+       "text": "Your data stays yours"
+      }
+     ]
+    ],
+    "mock_badge1": [
+     "text",
+     "Floating badge 1",
+     "Recommended for you"
+    ],
+    "mock_badge2": [
+     "text",
+     "Floating badge 2",
+     "Fill in your own data"
+    ]
+   }
+  },
+  "stats": {
+   "label": "Stats row",
+   "fields": {
+    "items": [
+     "repeater",
+     "Stats",
+     {
+      "value": [
+       "text",
+       "Value",
+       ""
+      ],
+      "label": [
+       "text",
+       "Label",
+       ""
+      ]
+     },
+     [
+      {
+       "value": "72+",
+       "label": "Proven Frameworks"
+      },
+      {
+       "value": "13",
+       "label": "Categories Covered"
+      },
+      {
+       "value": "100%",
+       "label": "Explainable Core Scoring"
+      },
+      {
+       "value": "5 min",
+       "label": "To Your First Workspace"
+      }
+     ]
+    ]
+   }
+  },
+  "problem": {
+   "label": "The problem",
+   "fields": {
+    "eyebrow": [
+     "text",
+     "Eyebrow",
+     "The Problem"
+    ],
+    "headline": [
+     "text",
+     "Headline",
+     "You know the feeling."
+    ],
+    "sub": [
+     "textarea",
+     "Sub",
+     "Big decisions, board updates, and pitches don't fail because the idea is bad — they fail because the thinking behind them was never structured."
+    ],
+    "items": [
+     "repeater",
+     "Pain points",
+     {
+      "title": [
+       "text",
+       "Title",
+       ""
+      ],
+      "body": [
+       "textarea",
+       "Body",
+       ""
+      ]
+     },
+     [
+      {
+       "title": "Scattered thinking under pressure",
+       "body": "You're staring at a blank doc an hour before the board call, trying to remember the framework you used last time — or whether one even applies here."
+      },
+      {
+       "title": "Reinventing the wheel every quarter",
+       "body": "Every SWOT, every OKR set, every stakeholder map starts from a blank page — because there's nowhere your structured thinking lives and compounds over time."
+      },
+      {
+       "title": "Ideas that don't land",
+       "body": "You know the content is right, but the pitch, the deck, or the email doesn't move the room — because the structure underneath it was never proven to work."
+      },
+      {
+       "title": "You've never used this framework before",
+       "body": "You've heard of SWOT or OKRs, but not Porter's Five Forces or a RACI matrix — and nobody wants to be the one asking \"wait, how does this work?\" in front of the team."
+      }
+     ]
+    ]
+   }
+  },
+  "solution": {
+   "label": "The solution",
+   "fields": {
+    "eyebrow": [
+     "text",
+     "Eyebrow",
+     "The Solution"
+    ],
+    "headline": [
+     "text",
+     "Headline",
+     "One workspace. 72 proven ways to think clearly."
+    ],
+    "sub": [
+     "textarea",
+     "Sub",
+     "Tell us your situation, get matched to the right framework, and let the built-in AI coach teach you how to use it. Every insight on the page is still computed from your own answers, never invented by an AI."
+    ],
+    "items": [
+     "repeater",
+     "Audiences",
+     {
+      "title": [
+       "text",
+       "Audience",
+       ""
+      ],
+      "points": [
+       "textarea",
+       "Bullets (one per line)",
+       ""
+      ]
+     },
+     [
+      {
+       "title": "Senior Leaders",
+       "points": "Structure board updates and strategic reviews fast\nBalanced Scorecard, McKinsey 7S, Strategic Risk in one place\nDefend decisions with a proven framework, not a hunch"
+      },
+      {
+       "title": "Consultants & Advisors",
+       "points": "Run client workshops without rebuilding templates\nMECE, Issue Trees, Hypothesis-Driven Thinking, ready to go\nEvery deliverable stays structured and defensible"
+      },
+      {
+       "title": "Sales Teams",
+       "points": "Sales Pipeline Kanban with live weighted forecasting\nSCQA and BLUF for pitches that open strong\nStakeholder Mapping for complex enterprise deals"
+      },
+      {
+       "title": "Anyone Pitching an Idea",
+       "points": "The Hero's Journey and Minto Pyramid for narrative\nICE and MoSCoW to prioritize before you pitch\nGuided \"how to fill this out\" content on every tool"
+      }
+     ]
+    ]
+   }
+  },
+  "coach": {
+   "label": "AI Coach",
+   "fields": {
+    "badge": [
+     "text",
+     "Badge",
+     "New feature"
+    ],
+    "headline": [
+     "text",
+     "Headline",
+     "Never used this framework before? Neither had most of our users."
+    ],
+    "sub": [
+     "textarea",
+     "Sub",
+     "Every framework in Principle Pitch now comes with an embedded AI coach. Ask it what a framework is, why it fits your situation, or what to write in a field you're stuck on — it explains in plain English and walks you through it, live."
+    ],
+    "points": [
+     "textarea",
+     "Benefits (one per line)",
+     "Plain-English explanations — no consulting jargon\nStep-by-step guidance as you fill in each field\nAsk follow-up questions anytime — it never disappears after onboarding"
+    ],
+    "cta_label": [
+     "text",
+     "CTA label",
+     "Try the AI Coach Free"
+    ],
+    "cta_url": [
+     "url",
+     "CTA URL",
+     "https://app.principlepitch.com/signup"
+    ],
+    "chat": [
+     "repeater",
+     "Sample chat",
+     {
+      "who": [
+       "select",
+       "Who",
+       "bot"
+      ],
+      "text": [
+       "textarea",
+       "Message",
+       ""
+      ]
+     },
+     [
+      {
+       "who": "bot",
+       "text": "I've never done a Porter's Five Forces before — where do I start?"
+      },
+      {
+       "who": "bot",
+       "text": "It rates 5 pressures on your industry's profitability — rivals, suppliers, buyers, substitutes, and new entrants. Let's start with Competitive Rivalry: how many close competitors do you have, and how similar are your products?"
+      },
+      {
+       "who": "user",
+       "text": "3-4 direct competitors, pretty similar features."
+      },
+      {
+       "who": "bot",
+       "text": "That's high rivalry — I'd set that slider around 65-70. Want me to explain Supplier Power next?"
+      }
+     ]
+    ]
+   }
+  },
+  "how": {
+   "label": "How it works",
+   "fields": {
+    "eyebrow": [
+     "text",
+     "Eyebrow",
+     "How It Works"
+    ],
+    "headline": [
+     "text",
+     "Headline",
+     "From blank page to structured decision in three steps."
+    ],
+    "items": [
+     "repeater",
+     "Steps",
+     {
+      "title": [
+       "text",
+       "Title",
+       ""
+      ],
+      "body": [
+       "textarea",
+       "Body",
+       ""
+      ]
+     },
+     [
+      {
+       "title": "Tell us your challenge",
+       "body": "Competitive threat? New market entry? Prioritization? Answer one question and get matched to the 2–3 frameworks best suited to your situation — out of 72+."
+      },
+      {
+       "title": "Fill in guided, structured prompts",
+       "body": "Every tool has manual, editable fields, a \"how to fill this out\" guide, and an AI coach on standby if you get stuck or want it explained differently — you stay in the driver's seat, it just makes sure you're never lost."
+      },
+      {
+       "title": "Walk away with a decision-ready document",
+       "body": "Your workspace autosaves as you type and computes live insights — health scores, forecasts, bottlenecks — straight from your own data."
+      }
+     ]
+    ]
+   }
+  },
+  "why": {
+   "label": "Why Principle Pitch",
+   "fields": {
+    "eyebrow": [
+     "text",
+     "Eyebrow",
+     "Why Principle Pitch"
+    ],
+    "headline": [
+     "text",
+     "Headline",
+     "Built to be trusted, not just used."
+    ],
+    "items": [
+     "repeater",
+     "Features",
+     {
+      "title": [
+       "text",
+       "Title",
+       ""
+      ],
+      "body": [
+       "textarea",
+       "Body",
+       ""
+      ]
+     },
+     [
+      {
+       "title": "Situational recommendations",
+       "body": "Describe your challenge and get matched to the right frameworks instead of scrolling through 72 options."
+      },
+      {
+       "title": "Guided \"how to use it\" content",
+       "body": "Every framework ships with what it is, when to use it, and how to fill it out — no guesswork, no separate manual."
+      },
+      {
+       "title": "An AI coach for every framework",
+       "body": "New to Porter's Five Forces or RACI? Ask the built-in coach what it is, why it fits, and how to fill it out — in plain English, live, as many times as you need."
+      },
+      {
+       "title": "Deterministic core, AI when you want it",
+       "body": "Every score, forecast, and quadrant classification is computed directly from the data you enter — no AI guessing. Optional AI-assist features are there when you want a head start, and clearly labeled when used."
+      },
+      {
+       "title": "Live-saving workspaces",
+       "body": "Every keystroke autosaves. Come back tomorrow, next quarter, or next year and your thinking is exactly where you left it."
+      },
+      {
+       "title": "13 categories, 72+ frameworks",
+       "body": "Strategy, Communication, Leadership, Sales, Finance, People, Product, Marketing, Operations, Research, and more."
+      },
+      {
+       "title": "Built for how teams actually work",
+       "body": "RACI Matrix, Stakeholder Mapping, Capacity Planning, and Team Capacity Heatmap keep everyone aligned on ownership."
+      }
+     ]
+    ]
+   }
+  },
+  "library": {
+   "label": "Framework library",
+   "fields": {
+    "eyebrow": [
+     "text",
+     "Eyebrow",
+     "The Library"
+    ],
+    "headline": [
+     "text",
+     "Headline",
+     "72+ frameworks. Every one battle-tested."
+    ],
+    "sub": [
+     "textarea",
+     "Sub",
+     "From foundational strategy tools to specialized workshops for sales, finance, and people teams."
+    ],
+    "cats": [
+     "repeater",
+     "Categories",
+     {
+      "name": [
+       "text",
+       "Name",
+       ""
+      ],
+      "count": [
+       "text",
+       "Count",
+       ""
+      ]
+     },
+     [
+      {
+       "name": "Strategy",
+       "count": "20+"
+      },
+      {
+       "name": "Leadership",
+       "count": "10+"
+      },
+      {
+       "name": "Communication",
+       "count": "6"
+      },
+      {
+       "name": "Problem Solving",
+       "count": "7"
+      },
+      {
+       "name": "People",
+       "count": "5"
+      },
+      {
+       "name": "Sales",
+       "count": "2"
+      },
+      {
+       "name": "Finance",
+       "count": "5"
+      },
+      {
+       "name": "Product",
+       "count": "2"
+      },
+      {
+       "name": "Marketing",
+       "count": "2"
+      },
+      {
+       "name": "Operations",
+       "count": "3"
+      },
+      {
+       "name": "Research",
+       "count": "3"
+      },
+      {
+       "name": "Execution",
+       "count": "2"
+      },
+      {
+       "name": "Narrative",
+       "count": "3"
+      }
+     ]
+    ],
+    "examples": [
+     "textarea",
+     "Example frameworks (one per line)",
+     "SWOT Analysis\nOKR Workshop\nPorter's Five Forces\nSCQA Storytelling\nRACI Matrix\nBalanced Scorecard\nICE Scoring\nMcKinsey 7S\nEisenhower Matrix\nThe Hero's Journey\nSales Pipeline Kanban\nInvestor Relations Hub\nStakeholder Mapping\nFirst Principles\n+ 58 more"
+    ]
+   }
+  },
+  "social_proof": {
+   "label": "Social proof (real only)",
+   "default_visible": 0,
+   "fields": {
+    "headline": [
+     "text",
+     "Headline",
+     "Why teams like yours choose Principle Pitch"
+    ],
+    "items": [
+     "repeater",
+     "Real quotes",
+     {
+      "quote": [
+       "textarea",
+       "Quote",
+       ""
+      ],
+      "name": [
+       "text",
+       "Name",
+       ""
+      ],
+      "role": [
+       "text",
+       "Role / company",
+       ""
+      ]
+     },
+     []
+    ]
+   }
+  },
+  "pricing": {
+   "label": "Pricing",
+   "fields": {
+    "eyebrow": [
+     "text",
+     "Eyebrow",
+     "Pricing"
+    ],
+    "headline": [
+     "text",
+     "Headline",
+     "Start free. Upgrade when you're ready."
+    ],
+    "sub": [
+     "textarea",
+     "Sub",
+     "No credit card required to start. Cancel anytime. Every plan includes the full deterministic scoring engine — AI-assist allowances scale with the tier."
+    ],
+    "plans": [
+     "repeater",
+     "Plans",
+     {
+      "name": [
+       "text",
+       "Name",
+       ""
+      ],
+      "desc": [
+       "text",
+       "Description",
+       ""
+      ],
+      "price": [
+       "text",
+       "Price",
+       ""
+      ],
+      "unit": [
+       "text",
+       "Unit",
+       ""
+      ],
+      "featured": [
+       "bool",
+       "Most popular",
+       ""
+      ],
+      "features": [
+       "textarea",
+       "Features (one per line)",
+       ""
+      ],
+      "cta_label": [
+       "text",
+       "CTA label",
+       ""
+      ],
+      "cta_url": [
+       "url",
+       "CTA URL",
+       ""
+      ]
+     },
+     [
+      {
+       "name": "Free",
+       "desc": "For individuals exploring their first frameworks.",
+       "price": "$0",
+       "unit": "/ forever",
+       "featured": "",
+       "features": "Access to 10 starter frameworks\n3 active workspaces\nSituational recommendations\nGuided how-to content\n20 AI-assist actions / month",
+       "cta_label": "Start Free",
+       "cta_url": "https://app.principlepitch.com/signup?plan=free"
+      },
+      {
+       "name": "Pro",
+       "desc": "For leaders and consultants who work in frameworks weekly.",
+       "price": "$19",
+       "unit": "/ month",
+       "featured": "1",
+       "features": "Full library — all 72+ frameworks\nUnlimited workspaces\nVersion history & document export\nPriority support\n150 AI-assist actions / month",
+       "cta_label": "Upgrade to Pro",
+       "cta_url": "https://app.principlepitch.com/signup?plan=pro"
+      },
+      {
+       "name": "Team",
+       "desc": "For sales, consulting, and leadership teams working together.",
+       "price": "$39",
+       "unit": "/ user / month",
+       "featured": "",
+       "features": "Everything in Pro, for every seat\nShared team workspaces\nRACI & capacity tools built for teams\nAdmin controls & centralized billing\n400 AI-assist actions / user / month",
+       "cta_label": "Get Team Plan",
+       "cta_url": "https://app.principlepitch.com/signup?plan=team"
+      }
+     ]
+    ],
+    "addons": [
+     "textarea",
+     "Add-ons note",
+     "Need more AI-assist actions? Add-on packs: +100 actions for $5 or +500 actions for $20, available on Pro and Team."
+    ],
+    "ent_title": [
+     "text",
+     "Enterprise title",
+     "Enterprise"
+    ],
+    "ent_body": [
+     "textarea",
+     "Enterprise text",
+     "Pooled or unlimited AI-assist actions across your org, dedicated infrastructure, SSO, and a named account manager — priced per seat with volume discounts, starting around $59/user/month."
+    ],
+    "ent_cta_label": [
+     "text",
+     "Enterprise CTA label",
+     "Contact Sales"
+    ],
+    "ent_cta_url": [
+     "url",
+     "Enterprise CTA URL",
+     "mailto:sales@principlepitch.com"
+    ]
+   }
+  },
+  "faq": {
+   "label": "FAQ",
+   "fields": {
+    "eyebrow": [
+     "text",
+     "Eyebrow",
+     "FAQ"
+    ],
+    "headline": [
+     "text",
+     "Headline",
+     "Questions, answered."
+    ],
+    "items": [
+     "repeater",
+     "Questions",
+     {
+      "q": [
+       "text",
+       "Question",
+       ""
+      ],
+      "a": [
+       "textarea",
+       "Answer",
+       ""
+      ]
+     },
+     [
+      {
+       "q": "Is the content AI-generated?",
+       "a": "The core of every framework — health scores, forecasts, quadrant classifications, and recommendations — is computed directly from the data you enter using deterministic logic, never guessed by an AI. Paid plans also include optional AI-assist features (draft starter content, a chat assistant, narrative generation, and smarter recommendations) that you can use or ignore — anything AI-generated is clearly labeled as a starting point for you to edit, not a final answer."
+      },
+      {
+       "q": "What counts as an \"AI-assist action\"?",
+       "a": "One AI-assist action is one use of an AI-assist feature — generating a starter draft, one message to the chat assistant, one narrative/pitch generation, or one AI-powered recommendation. Your plan's monthly allowance resets each billing cycle, and you can buy add-on packs if you need more."
+      },
+      {
+       "q": "I don't know which framework to use — how do I choose?",
+       "a": "Answer one question about your situation on the home page and we'll recommend the frameworks best suited to it. Every framework also has a built-in guide covering what it is, when to use it, and how to fill it out."
+      },
+      {
+       "q": "Can my team collaborate on the same workspace?",
+       "a": "Yes, on the Team plan. Shared workspaces let your team build on the same RACI matrix, stakeholder map, or sales pipeline together."
+      },
+      {
+       "q": "Is my data private?",
+       "a": "Your workspaces are yours. We don't use your data to train any model, and nothing you enter is sent to a third-party AI service — the insight logic runs entirely on your own inputs."
+      },
+      {
+       "q": "Can I cancel anytime?",
+       "a": "Yes. Pro and Team plans are billed monthly with no long-term contract, and you can cancel from your account settings at any time."
+      },
+      {
+       "q": "Do I need to be a strategy expert to use this?",
+       "a": "No. Every framework is built as a guided workspace with prompts, examples, and explanations — designed for first-time users as much as seasoned consultants. If you get stuck, the AI coach is there to explain the framework in plain English and walk you through it."
+      },
+      {
+       "q": "I've genuinely never heard of half these frameworks — is that a problem?",
+       "a": "That's exactly who the AI coach is built for. Ask it \"what is this and why would I use it\" on any of the 72+ frameworks and it'll explain it in plain language, then guide you field by field. Most people learn a new framework faster by using it once with the coach than by reading about it first."
+      }
+     ]
+    ]
+   }
+  },
+  "cta": {
+   "label": "Closing CTA",
+   "fields": {
+    "headline": [
+     "text",
+     "Headline",
+     "Stop guessing. Start structuring."
+    ],
+    "sub": [
+     "textarea",
+     "Sub",
+     "Join leaders, consultants, and sales teams using 72+ proven frameworks to think clearer and pitch better."
+    ],
+    "cta_label": [
+     "text",
+     "CTA label",
+     "Start Free — No Credit Card Required"
+    ],
+    "cta_url": [
+     "url",
+     "CTA URL",
+     "https://app.principlepitch.com/signup"
+    ]
+   }
+  }
+ }
+}

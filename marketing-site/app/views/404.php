@@ -1,0 +1,1 @@
+<section class="center-page"><p class="eyebrow">404</p><h1 class="display">This page <em>isn't on the plan.</em></h1><p class="lead">The page you wanted doesn't exist or has moved.</p><a class="btn" href="/">Back to home</a></section>
