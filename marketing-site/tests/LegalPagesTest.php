@@ -83,7 +83,9 @@ test('legal pages name the company behind Principle Pitch', function () {
     assert_contains('CIN U72200TN2021OPC145130', $priv);
     assert_contains("India's Digital Personal Data Protection Act, 2023", $priv);
     $terms = squish(visible_text(xp(render_legal('terms'))->query('//main')->item(0)));
-    assert_contains('owned and run by Weekend Launchpad (OPC) Private Limited', $terms);
+    assert_contains('These terms are between you and Principle Pitch ("we", "us")', $terms);
+    assert_contains('Principle Pitch ("we", "us") runs this website', $priv);
+    foreach ([$priv, $terms] as $t) assert_not_contains('"Weekend Launchpad", "we"', $t, 'the brand, not the umbrella company, is "we"');
     assert_contains('These terms are governed by the laws of India.', $terms);
     foreach (['privacy', 'terms', 'cookies'] as $slug) assert_contains(COMPANY_DEFAULTS['company_name'], page_defaults()[$slug]['body'], $slug);
 });

@@ -13,7 +13,7 @@ function settings_fields(): array {
         'bing_verify'   => ['text', 'Bing Webmaster Tools verification', 'The content value of the msvalidate.01 meta tag. You can paste the whole tag.', ''],
         'socials'       => ['lines', 'Official social profiles', 'One https:// link per line (LinkedIn, X, YouTube…). Real profiles only: search engines use these to identify the brand.', "https://www.linkedin.com/company/…"],
         'og_image'      => ['url', 'Social share image', '1200×630 image shown when the site is shared. Leave empty to use the built-in image.', '/assets/img/og.png'],
-        'company_name'  => ['text', 'Company (legal name)', 'The company that owns Principle Pitch. Shown in the footer, the legal pages and structured data.', COMPANY_DEFAULTS['company_name']],
+        'company_name'  => ['text', 'Company (legal name)', 'The registered company Principle Pitch operates under. Shown in the footer credit and structured data; contact, support and socials stay Principle Pitch\'s own.', COMPANY_DEFAULTS['company_name']],
         'company_url'   => ['url', 'Company website', 'Linked from the footer.', COMPANY_DEFAULTS['company_url']],
         'company_cin'   => ['text', 'Company registration number (CIN)', 'Shown in the footer and in structured data.', COMPANY_DEFAULTS['company_cin']],
         'ai_train'      => ['bool', 'Let AI companies train models on this site\'s text', 'Off by default. AI search and answer engines can still read and cite the site either way.', ''],

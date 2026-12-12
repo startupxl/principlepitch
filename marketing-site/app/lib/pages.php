@@ -18,7 +18,7 @@ function page_defaults(): array {
 
 ## Who we are
 
-Principle Pitch is a product of Weekend Launchpad (OPC) Private Limited ("Weekend Launchpad", "we", "us"), a company registered in India (CIN U72200TN2021OPC145130). We run this website, principlepitch.com, and the Principle Pitch app at app.principlepitch.com, and we are responsible for your personal data. For any question about this policy or your data, email [hello@principlepitch.com](mailto:hello@principlepitch.com).
+Principle Pitch ("we", "us") runs this website, principlepitch.com, and the Principle Pitch app at app.principlepitch.com, and is responsible for your personal data. Principle Pitch is a product of Weekend Launchpad (OPC) Private Limited, the company registered in India (CIN U72200TN2021OPC145130) under which it operates. For any question about this policy or your data, contact Principle Pitch at [hello@principlepitch.com](mailto:hello@principlepitch.com).
 
 ## What we collect
 
@@ -81,7 +81,7 @@ MD,
 
 ## Agreement
 
-Principle Pitch (principlepitch.com and app.principlepitch.com) is owned and run by Weekend Launchpad (OPC) Private Limited ("Weekend Launchpad", "we", "us"), a company registered in India (CIN U72200TN2021OPC145130). By creating an account or using Principle Pitch, you agree to these terms and to our [Privacy Policy](/privacy). If you use Principle Pitch for an organisation, you confirm you may accept these terms on its behalf.
+These terms are between you and Principle Pitch ("we", "us"), which runs principlepitch.com and app.principlepitch.com. Principle Pitch is a product of Weekend Launchpad (OPC) Private Limited, the company registered in India (CIN U72200TN2021OPC145130) under which it operates. By creating an account or using Principle Pitch, you agree to these terms and to our [Privacy Policy](/privacy). If you use Principle Pitch for an organisation, you confirm you may accept these terms on its behalf.
 
 ## Your account
 
@@ -168,7 +168,7 @@ Use **Cookie preferences** at the bottom of any page to accept or reject analyti
 
 ## Contact
 
-This website is run by Weekend Launchpad (OPC) Private Limited. Questions: [hello@principlepitch.com](mailto:hello@principlepitch.com).
+This website is run by Principle Pitch, a product of Weekend Launchpad (OPC) Private Limited. Questions: [hello@principlepitch.com](mailto:hello@principlepitch.com).
 MD,
         ],
         'accessibility' => [
