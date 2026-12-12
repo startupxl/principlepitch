@@ -12,7 +12,8 @@ require dirname(__DIR__) . '/app/lib/core.php';
 require dirname(__DIR__) . '/app/lib/blocks.php';
 require __DIR__ . '/lib.php';
 
-foreach (glob(__DIR__ . '/*Test.php') as $f) require $f;
+$only = $argv[1] ?? '';   // optional filter: php tests/run.php DefsTest
+foreach (glob(__DIR__ . '/*Test.php') as $f) if ($only === '' || str_contains(basename($f), $only)) require $f;
 
 $pass = 0; $fail = 0;
 foreach ($GLOBALS['__tests'] as [$name, $fn]) {

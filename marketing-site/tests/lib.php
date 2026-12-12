@@ -77,3 +77,9 @@ function css_rules_with(string $decl): array {
     }
     return $out;
 }
+
+const PRIVACY_ANSWER = "Your workspaces are yours. We never use your data to train AI models. When you use an AI feature, the text you choose is sent to our AI provider to generate the reply, and it isn't used to train their models either.";
+
+const KNOWN_FRAMEWORKS = ['SWOT Analysis', 'OKR Workshop', "Porter's Five Forces", 'SCQA Storytelling', 'RACI Matrix', 'Balanced Scorecard',
+    'ICE Scoring', 'McKinsey 7S', 'Eisenhower Matrix', "The Hero's Journey", 'Sales Pipeline Kanban', 'Investor Relations Hub',
+    'Stakeholder Mapping', 'First Principles', 'Pyramid Principle', '5 Whys', 'RICE'];

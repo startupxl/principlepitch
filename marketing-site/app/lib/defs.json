@@ -6,22 +6,49 @@
     "badge": [
      "text",
      "Badge",
-     "For leaders, consultants & sales teams"
+     "New: an AI coach in every framework"
     ],
-    "headline": [
+    "headline_before": [
      "text",
-     "Headline",
-     "Turn scattered thinking into structured, persuasive decisions."
+     "Headline: words before the rotating word",
+     "Make your next"
+    ],
+    "words": [
+     "repeater",
+     "Rotating words (first one is read by search engines; max 6)",
+     {
+      "text": [
+       "text",
+       "Word",
+       ""
+      ]
+     },
+     [
+      {
+       "text": "SWOT"
+      },
+      {
+       "text": "pitch"
+      },
+      {
+       "text": "OKR"
+      }
+     ]
+    ],
+    "headline_after": [
+     "text",
+     "Headline: words after the rotating word",
+     "impossible to ignore."
     ],
     "sub": [
      "textarea",
      "Sub-headline",
-     "Principle Pitch gives you 72+ proven frameworks — SWOT, OKRs, Porter's Five Forces, SCQA, RACI, and more — with an AI coach built into every one. Never used a framework before? It explains what it is, why it fits your situation, and walks you through filling it out. Every score and forecast is still computed straight from your own data — the AI teaches, it doesn't decide for you."
+     "Turn the mess in your head into a structure people say yes to. Pick from 72+ proven frameworks, and let a built-in coach walk you through each one."
     ],
     "cta_label": [
      "text",
      "Primary CTA label",
-     "Start Free — No Credit Card Required"
+     "Start free, no card"
     ],
     "cta_url": [
      "url",
@@ -31,7 +58,7 @@
     "cta2_label": [
      "text",
      "Secondary CTA label",
-     "Explore the Framework Library"
+     "Explore the frameworks"
     ],
     "cta2_url": [
      "url",
@@ -50,64 +77,20 @@
      },
      [
       {
-       "text": "72+ proven frameworks"
+       "text": "Free plan, no card needed"
       },
       {
-       "text": "AI coach teaches as you go"
+       "text": "The coach explains every field"
       },
       {
-       "text": "Your data stays yours"
+       "text": "Your data never trains AI"
       }
      ]
     ],
-    "mock_badge1": [
+    "coach_tip": [
      "text",
-     "Floating badge 1",
-     "Recommended for you"
-    ],
-    "mock_badge2": [
-     "text",
-     "Floating badge 2",
-     "Fill in your own data"
-    ]
-   }
-  },
-  "stats": {
-   "label": "Stats row",
-   "fields": {
-    "items": [
-     "repeater",
-     "Stats",
-     {
-      "value": [
-       "text",
-       "Value",
-       ""
-      ],
-      "label": [
-       "text",
-       "Label",
-       ""
-      ]
-     },
-     [
-      {
-       "value": "72+",
-       "label": "Proven Frameworks"
-      },
-      {
-       "value": "13",
-       "label": "Categories Covered"
-      },
-      {
-       "value": "100%",
-       "label": "Explainable Core Scoring"
-      },
-      {
-       "value": "5 min",
-       "label": "To Your First Workspace"
-      }
-     ]
+     "Floating coach tip",
+     "Lead with your strongest strength."
     ]
    }
   },
@@ -117,7 +100,7 @@
     "eyebrow": [
      "text",
      "Eyebrow",
-     "The Problem"
+     "The problem"
     ],
     "headline": [
      "text",
@@ -127,11 +110,11 @@
     "sub": [
      "textarea",
      "Sub",
-     "Big decisions, board updates, and pitches don't fail because the idea is bad — they fail because the thinking behind them was never structured."
+     "Big decisions rarely fail because the idea is bad. They fail because the thinking behind them never got an order."
     ],
     "items": [
      "repeater",
-     "Pain points",
+     "Situations",
      {
       "title": [
        "text",
@@ -146,74 +129,180 @@
      },
      [
       {
-       "title": "Scattered thinking under pressure",
-       "body": "You're staring at a blank doc an hour before the board call, trying to remember the framework you used last time — or whether one even applies here."
+       "title": "The blank doc",
+       "body": "The board call is in two hours. Your notes are everywhere and you still have no first line."
       },
       {
-       "title": "Reinventing the wheel every quarter",
-       "body": "Every SWOT, every OKR set, every stakeholder map starts from a blank page — because there's nowhere your structured thinking lives and compounds over time."
+       "title": "Everything but the answer",
+       "body": "Forty slides of context, and your boss still asks: so what do we actually do?"
       },
       {
-       "title": "Ideas that don't land",
-       "body": "You know the content is right, but the pitch, the deck, or the email doesn't move the room — because the structure underneath it was never proven to work."
+       "title": "Starting from zero, again",
+       "body": "Every SWOT and every OKR set starts on a blank page, because last quarter's thinking lives nowhere."
       },
       {
-       "title": "You've never used this framework before",
-       "body": "You've heard of SWOT or OKRs, but not Porter's Five Forces or a RACI matrix — and nobody wants to be the one asking \"wait, how does this work?\" in front of the team."
+       "title": "The half-remembered framework",
+       "body": "Was it Five Forces or SWOT? Nobody wants to ask how it works in front of the team."
       }
      ]
     ]
    }
   },
-  "solution": {
-   "label": "The solution",
+  "demo": {
+   "label": "Mess to structure demo",
    "fields": {
     "eyebrow": [
      "text",
      "Eyebrow",
-     "The Solution"
+     "Why it's hard"
     ],
     "headline": [
      "text",
      "Headline",
-     "One workspace. 72 proven ways to think clearly."
+     "You don't lack ideas. You lack an order."
     ],
     "sub": [
      "textarea",
      "Sub",
-     "Tell us your situation, get matched to the right framework, and let the built-in AI coach teach you how to use it. Every insight on the page is still computed from your own answers, never invented by an AI."
+     "Raw notes feel like progress, but nobody can act on them. Put the same notes in a proven order and the answer becomes obvious, to you and to the room."
     ],
-    "items": [
+    "notes": [
      "repeater",
-     "Audiences",
+     "Scattered notes (before)",
      {
-      "title": [
+      "text": [
        "text",
-       "Audience",
-       ""
-      ],
-      "points": [
-       "textarea",
-       "Bullets (one per line)",
+       "Note",
        ""
       ]
      },
      [
       {
-       "title": "Senior Leaders",
-       "points": "Structure board updates and strategic reviews fast\nBalanced Scorecard, McKinsey 7S, Strategic Risk in one place\nDefend decisions with a proven framework, not a hunch"
+       "text": "EU launch?? team says Q3"
       },
       {
-       "title": "Consultants & Advisors",
-       "points": "Run client workshops without rebuilding templates\nMECE, Issue Trees, Hypothesis-Driven Thinking, ready to go\nEvery deliverable stays structured and defensible"
+       "text": "product fit is strong"
       },
       {
-       "title": "Sales Teams",
-       "points": "Sales Pipeline Kanban with live weighted forecasting\nSCQA and BLUF for pitches that open strong\nStakeholder Mapping for complex enterprise deals"
+       "text": "no one on the ground yet"
       },
       {
-       "title": "Anyone Pitching an Idea",
-       "points": "The Hero's Journey and Minto Pyramid for narrative\nICE and MoSCoW to prioritize before you pitch\nGuided \"how to fill this out\" content on every tool"
+       "text": "regs could slow us down"
+      },
+      {
+       "text": "mid-market is wide open"
+      }
+     ]
+    ],
+    "structure": [
+     "repeater",
+     "Structured version (after)",
+     {
+      "label": [
+       "text",
+       "Label (e.g. S, C, Q, A)",
+       ""
+      ],
+      "text": [
+       "text",
+       "Text",
+       ""
+      ]
+     },
+     [
+      {
+       "label": "S",
+       "text": "Our product fit in the EU is strong."
+      },
+      {
+       "label": "C",
+       "text": "But we have no local team, and regulation could slow us down."
+      },
+      {
+       "label": "Q",
+       "text": "Should we still launch in Q3?"
+      },
+      {
+       "label": "A",
+       "text": "Yes. Launch mid-market first and hire two people locally."
+      }
+     ]
+    ],
+    "pin_label": [
+     "text",
+     "Pin label",
+     "Lead with this"
+    ],
+    "time_before": [
+     "text",
+     "Time before",
+     "38 min"
+    ],
+    "time_after": [
+     "text",
+     "Time after",
+     "4 min"
+    ],
+    "time_caption": [
+     "text",
+     "Time caption",
+     "Example: raw notes to an exec update"
+    ]
+   }
+  },
+  "picker": {
+   "label": "Framework picker",
+   "fields": {
+    "eyebrow": [
+     "text",
+     "Eyebrow",
+     "The reframe"
+    ],
+    "headline": [
+     "text",
+     "Headline",
+     "The decision type picks the framework."
+    ],
+    "sub": [
+     "textarea",
+     "Sub",
+     "Stop asking which framework is best. Ask what you're trying to do."
+    ],
+    "groups": [
+     "repeater",
+     "Situations",
+     {
+      "situation": [
+       "text",
+       "Situation",
+       ""
+      ],
+      "frameworks": [
+       "textarea",
+       "Frameworks (one per line: Name | why it fits)",
+       ""
+      ]
+     },
+     [
+      {
+       "situation": "Decide",
+       "frameworks": "SWOT Analysis | See strengths, gaps and outside forces on one page.\nPorter's Five Forces | Test whether a market is worth entering.\nFirst Principles | Strip a problem down to what's actually true."
+      },
+      {
+       "situation": "Persuade",
+       "frameworks": "SCQA Storytelling | Lead with the answer, then earn it.\nThe Hero's Journey | Turn a dry update into a story people remember.\nStakeholder Mapping | Know who to convince, and in what order."
+      },
+      {
+       "situation": "Diagnose",
+       "frameworks": "5 Whys | Get from the symptom to the root cause.\nMcKinsey 7S | Find where an organisation is out of line.\nBalanced Scorecard | See which part of performance is slipping."
+      },
+      {
+       "situation": "Prioritise",
+       "frameworks": "RICE | Score ideas by reach, impact, confidence and effort.\nICE Scoring | Rank a long list fast when time is short.\nEisenhower Matrix | Split the urgent from the important."
+      },
+      {
+       "situation": "Plan",
+       "frameworks": "OKR Workshop | Turn a goal into results you can measure.\nRACI Matrix | Make it clear who owns what.\nSales Pipeline Kanban | See every deal and its next step."
       }
      ]
     ]
@@ -225,12 +314,17 @@
     "badge": [
      "text",
      "Badge",
-     "New feature"
+     "AI coach"
+    ],
+    "intro_line": [
+     "text",
+     "Intro line",
+     "That's why every framework in Principle Pitch comes with a coach."
     ],
     "headline": [
      "text",
      "Headline",
-     "Never used this framework before? Neither had most of our users."
+     "Never used this framework before? That's fine."
     ],
     "sub": [
      "textarea",
@@ -245,7 +339,7 @@
     "cta_label": [
      "text",
      "CTA label",
-     "Try the AI Coach Free"
+     "Try the coach free"
     ],
     "cta_url": [
      "url",
@@ -269,7 +363,7 @@
      },
      [
       {
-       "who": "bot",
+       "who": "user",
        "text": "I've never done a Porter's Five Forces before — where do I start?"
       },
       {
@@ -333,67 +427,6 @@
     ]
    }
   },
-  "why": {
-   "label": "Why Principle Pitch",
-   "fields": {
-    "eyebrow": [
-     "text",
-     "Eyebrow",
-     "Why Principle Pitch"
-    ],
-    "headline": [
-     "text",
-     "Headline",
-     "Built to be trusted, not just used."
-    ],
-    "items": [
-     "repeater",
-     "Features",
-     {
-      "title": [
-       "text",
-       "Title",
-       ""
-      ],
-      "body": [
-       "textarea",
-       "Body",
-       ""
-      ]
-     },
-     [
-      {
-       "title": "Situational recommendations",
-       "body": "Describe your challenge and get matched to the right frameworks instead of scrolling through 72 options."
-      },
-      {
-       "title": "Guided \"how to use it\" content",
-       "body": "Every framework ships with what it is, when to use it, and how to fill it out — no guesswork, no separate manual."
-      },
-      {
-       "title": "An AI coach for every framework",
-       "body": "New to Porter's Five Forces or RACI? Ask the built-in coach what it is, why it fits, and how to fill it out — in plain English, live, as many times as you need."
-      },
-      {
-       "title": "Deterministic core, AI when you want it",
-       "body": "Every score, forecast, and quadrant classification is computed directly from the data you enter — no AI guessing. Optional AI-assist features are there when you want a head start, and clearly labeled when used."
-      },
-      {
-       "title": "Live-saving workspaces",
-       "body": "Every keystroke autosaves. Come back tomorrow, next quarter, or next year and your thinking is exactly where you left it."
-      },
-      {
-       "title": "13 categories, 72+ frameworks",
-       "body": "Strategy, Communication, Leadership, Sales, Finance, People, Product, Marketing, Operations, Research, and more."
-      },
-      {
-       "title": "Built for how teams actually work",
-       "body": "RACI Matrix, Stakeholder Mapping, Capacity Planning, and Team Capacity Heatmap keep everyone aligned on ownership."
-      }
-     ]
-    ]
-   }
-  },
   "library": {
    "label": "Framework library",
    "fields": {
@@ -405,12 +438,22 @@
     "headline": [
      "text",
      "Headline",
-     "72+ frameworks. Every one battle-tested."
+     "72+ frameworks. 13 categories."
     ],
     "sub": [
      "textarea",
      "Sub",
      "From foundational strategy tools to specialized workshops for sales, finance, and people teams."
+    ],
+    "count_frameworks": [
+     "text",
+     "Big number: frameworks",
+     "72+"
+    ],
+    "count_categories": [
+     "text",
+     "Big number: categories",
+     "13"
     ],
     "cats": [
      "repeater",
@@ -540,6 +583,16 @@
      "Sub",
      "No credit card required to start. Cancel anytime. Every plan includes the full deterministic scoring engine — AI-assist allowances scale with the tier."
     ],
+    "label_monthly": [
+     "text",
+     "Toggle label: monthly",
+     "Monthly"
+    ],
+    "label_annual": [
+     "text",
+     "Toggle label: annual",
+     "Annual"
+    ],
     "plans": [
      "repeater",
      "Plans",
@@ -583,6 +636,16 @@
        "url",
        "CTA URL",
        ""
+      ],
+      "price_annual": [
+       "text",
+       "Annual price (per month, billed yearly; leave empty to hide the toggle)",
+       ""
+      ],
+      "annual_note": [
+       "text",
+       "Annual note (e.g. billed $180 yearly)",
+       ""
       ]
      },
      [
@@ -594,7 +657,9 @@
        "featured": "",
        "features": "Access to 10 starter frameworks\n3 active workspaces\nSituational recommendations\nGuided how-to content\n20 AI-assist actions / month",
        "cta_label": "Start Free",
-       "cta_url": "https://app.principlepitch.com/signup?plan=free"
+       "cta_url": "https://app.principlepitch.com/signup?plan=free",
+       "price_annual": "",
+       "annual_note": ""
       },
       {
        "name": "Pro",
@@ -604,7 +669,9 @@
        "featured": "1",
        "features": "Full library — all 72+ frameworks\nUnlimited workspaces\nVersion history & document export\nPriority support\n150 AI-assist actions / month",
        "cta_label": "Upgrade to Pro",
-       "cta_url": "https://app.principlepitch.com/signup?plan=pro"
+       "cta_url": "https://app.principlepitch.com/signup?plan=pro",
+       "price_annual": "",
+       "annual_note": ""
       },
       {
        "name": "Team",
@@ -614,7 +681,9 @@
        "featured": "",
        "features": "Everything in Pro, for every seat\nShared team workspaces\nRACI & capacity tools built for teams\nAdmin controls & centralized billing\n400 AI-assist actions / user / month",
        "cta_label": "Get Team Plan",
-       "cta_url": "https://app.principlepitch.com/signup?plan=team"
+       "cta_url": "https://app.principlepitch.com/signup?plan=team",
+       "price_annual": "",
+       "annual_note": ""
       }
      ]
     ],
@@ -676,7 +745,7 @@
      [
       {
        "q": "Is the content AI-generated?",
-       "a": "The core of every framework — health scores, forecasts, quadrant classifications, and recommendations — is computed directly from the data you enter using deterministic logic, never guessed by an AI. Paid plans also include optional AI-assist features (draft starter content, a chat assistant, narrative generation, and smarter recommendations) that you can use or ignore — anything AI-generated is clearly labeled as a starting point for you to edit, not a final answer."
+       "a": "The core of every framework — health scores, forecasts, quadrant classifications, and recommendations — is computed directly from the data you enter using deterministic logic, never guessed by an AI. Every plan also includes optional AI-assist features (draft starter content, a chat assistant, narrative generation, and smarter recommendations) that you can use or ignore — anything AI-generated is clearly labeled as a starting point for you to edit, not a final answer."
       },
       {
        "q": "What counts as an \"AI-assist action\"?",
@@ -692,7 +761,7 @@
       },
       {
        "q": "Is my data private?",
-       "a": "Your workspaces are yours. We don't use your data to train any model, and nothing you enter is sent to a third-party AI service — the insight logic runs entirely on your own inputs."
+       "a": "Your workspaces are yours. We never use your data to train AI models. When you use an AI feature, the text you choose is sent to our AI provider to generate the reply, and it isn't used to train their models either."
       },
       {
        "q": "Can I cancel anytime?",
@@ -713,6 +782,11 @@
   "cta": {
    "label": "Closing CTA",
    "fields": {
+    "takeaway": [
+     "textarea",
+     "Takeaway line (useful on its own)",
+     "Before your next deck, write the one-sentence answer first. Everything else is there to support it."
+    ],
     "headline": [
      "text",
      "Headline",
@@ -721,12 +795,12 @@
     "sub": [
      "textarea",
      "Sub",
-     "Join leaders, consultants, and sales teams using 72+ proven frameworks to think clearer and pitch better."
+     "72+ proven frameworks and a coach that walks you through each one. Free to start."
     ],
     "cta_label": [
      "text",
      "CTA label",
-     "Start Free — No Credit Card Required"
+     "Start free, no card"
     ],
     "cta_url": [
      "url",
