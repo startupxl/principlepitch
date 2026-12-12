@@ -16,9 +16,12 @@ It writes `Claude outputs/principlepitch-com-YYYY-MM-DD.zip` and refuses to run 
 
 ## First install on Hostinger
 
-1. hPanel → Databases → MySQL: create a database and a user with full rights on it. Note the host, name, user and password.
-2. hPanel → File Manager → `public_html`: **delete the old static site first** (the old `index.html` and its asset files), so the
-   old page and its outdated claims aren't left reachable. Then upload the zip and extract it there (so `index.php` sits directly in `public_html`).
+1. hPanel → Databases → MySQL: create a database and a user with full rights on it. Note the host, name, user and password
+   (Hostinger prefixes both with your account number, e.g. `u123456789_pp`, and the user can differ from the database name).
+   Make sure SSL is on for the domain (hPanel → Security → SSL) before you install.
+2. hPanel → File Manager → `public_html`: **delete the old static site first** (the old `index.html` and its asset files, plus any old
+   `robots.txt`, `sitemap.xml` or `llms.txt`), so the old page and its outdated claims aren't left reachable and old files don't
+   shadow the generated ones. Then upload the zip and extract it there (so `index.php` sits directly in `public_html`).
 3. **Straight away**, visit `https://principlepitch.com/install.php`, enter the database details and create your admin account.
    Until you do, anyone who finds the installer could run it, so don't leave a gap between extracting and installing.
    The installer writes `app/config.php` and locks itself; it can't be run again.
@@ -30,8 +33,10 @@ It writes `Claude outputs/principlepitch-com-YYYY-MM-DD.zip` and refuses to run 
      `https://principlepitch.com/sitemap.xml` in both.
    - **Official social profiles**, one link per line. They appear in the footer and tell search engines which profiles are yours. Real ones only.
    - **Social share image**, if you want something other than the built-in one.
-7. Admin → **Legal pages**: read the Privacy Policy and Terms of Service. The launch copy is a plain-language draft, not legal advice:
-   have a lawyer review it, edit it there, and save. Both pages are linked in the footer.
+7. Admin → **Legal pages**: read the Privacy Policy, Terms of Service, Cookie Policy and Accessibility Statement. The launch copy is a
+   plain-language draft, not legal advice: have a lawyer review it, edit it there, and save. All four are linked in the footer.
+8. Delete `install.php` in File Manager (it's locked anyway, but there's no reason to keep it).
+9. Check it's live: open the homepage, `/privacy`, `/robots.txt`, `/sitemap.xml` and `/llms.txt`, and `/health` (should say `"status":"ok"`).
 
 ## Editing content
 
@@ -51,10 +56,11 @@ Things to know:
 - **Admin → Settings** holds the site name and address, analytics and Clarity IDs, search-engine verification, social profiles,
   the share image, and whether AI companies may train models on the site's text (off by default; AI search engines can still read and cite it).
   Every save is recorded in My account → Recent activity.
-- **Admin → Legal pages** edits `/privacy` and `/terms` (Markdown: `## Heading`, `- list`, `**bold**`, `[link](https://…)`).
+- **Admin → Legal pages** edits `/privacy`, `/terms`, `/cookies` and `/accessibility` (Markdown: `## Heading`, `- list`, `**bold**`, `[link](https://…)`).
   Untick Published to take a page down; it then leaves the footer and the sitemap. Each page keeps its last 10 saves.
   Keep the privacy wording in step with the "Is my data private?" FAQ answer.
-- `/robots.txt`, `/sitemap.xml` and `/llms.txt` are generated from the live content, so they update by themselves.
+- `/robots.txt`, `/sitemap.xml`, `/llms.txt` and `/llms-full.txt` are generated from the live content, so they update by themselves.
+  AI agents can also get any page as Markdown (`/index.md`, `/privacy.md`, … or by asking for `text/markdown`).
   After uploading, make sure no old static `robots.txt`, `sitemap.xml` or `llms.txt` file is left in `public_html`: it would be served instead.
 
 ## Updating the site later
@@ -95,4 +101,10 @@ Tests (no database needed):
 
 ```bash
 php marketing-site/tests/run.php
+```
+
+Accessibility scan (axe-core, WCAG 2.2 AA, desktop + phone + 200% zoom; uses your installed Google Chrome; run with the dev server up):
+
+```bash
+cd marketing-site/tools/a11y && npm install && node scan.js http://127.0.0.1:8099
 ```

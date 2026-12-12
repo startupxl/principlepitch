@@ -39,6 +39,8 @@ $nav = [['#frameworks','Frameworks'],['#coach','AI Coach'],['#how','How It Works
 <link rel="manifest" href="/assets/site.webmanifest">
 <link rel="describedby" type="text/plain" href="/llms.txt">
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<?php if ($path === '/' || isset($pg)): ?><link rel="alternate" type="text/markdown" href="<?= h($path === '/' ? '/index.md' : $path . '.md') ?>">
+<?php endif; ?>
 <link rel="preload" href="/assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= asset('assets/css/site.css') ?>">
 <?php foreach (($extra_css ?? []) as $css): ?><link rel="stylesheet" href="<?= asset($css) ?>">

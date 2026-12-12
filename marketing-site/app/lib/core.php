@@ -152,12 +152,13 @@ function md(string $s): string {
     $s = h($s);
     $s = preg_replace('/^### (.+)$/m', '<h3>$1</h3>', $s);
     $s = preg_replace('/^## (.+)$/m', '<h2>$1</h2>', $s);
+    $s = preg_replace('/`([^`\n]+)`/', '<code>$1</code>', $s);
     $s = preg_replace('/\*\*(.+?)\*\*/s', '<strong>$1</strong>', $s);
     $s = preg_replace('/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/s', '<em>$1</em>', $s);
     $s = preg_replace_callback('/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+|\/[^\s)]*)\)/', fn($m) => '<a href="' . $m[2] . '">' . $m[1] . '</a>', $s);
     $s = preg_replace('/^&gt; (.+)$/m', '<blockquote>$1</blockquote>', $s);
-    $s = preg_replace('/(^- .+(\n|$))+/m', "<ul>$0</ul>", $s);
     $s = preg_replace('/^- (.+)$/m', '<li>$1</li>', $s);
+    $s = preg_replace('/(?:^<li>.*<\/li>$\n?)+/m', "<ul>$0</ul>", $s);
     $out = [];
     foreach (preg_split('/\n{2,}/', trim($s)) as $para) {
         $out[] = preg_match('/^<(h2|h3|ul|blockquote)/', $para) ? $para : '<p>' . nl2br($para) . '</p>';

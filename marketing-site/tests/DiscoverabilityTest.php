@@ -31,7 +31,8 @@ test('llms.txt follows llmstxt.org and only says what the page says', function (
     assert_true(str_starts_with($t, "# Principle Pitch\n\n> Turn the mess in your head"), 'title then summary');
     assert_contains('## Product', $t);
     assert_contains('Free $0 / forever; Pro $19 / month; Team $39 / user / month', $t);
-    assert_contains('- [Privacy Policy](http://localhost/privacy):', $t);
+    assert_contains('- [Privacy Policy](http://localhost/privacy.md):', $t);
+    assert_contains('(http://localhost/llms-full.txt)', $t);
     assert_true(strrpos($t, '## Optional') > strrpos($t, '## '.'App'), 'Optional section last');
     assert_contains(PRIVACY_ANSWER, $t);
 });
@@ -47,4 +48,43 @@ test('pages advertise llms.txt and the sitemap', function () {
     assert_same(1, $x->query('//link[@rel="describedby" and @href="/llms.txt"]')->length);
     assert_same(1, $x->query('//link[@rel="sitemap" and @href="/sitemap.xml"]')->length);
     assert_contains('rel="describedby"', link_header());
+});
+
+test('homepage Markdown mirrors the visible sections', function () {
+    $m = with_state(['home/social_proof' => ['data' => [], 'visible' => false]], [], [], fn() => home_markdown_body());
+    assert_true(str_starts_with($m, "# Make your next SWOT impossible to ignore.\n"), 'h1 first');
+    foreach (['## The decision type picks the framework.', '### Pro: $19 / month', '### Is my data private?', PRIVACY_ANSWER, '[Get the coach with Pro](https://app.principlepitch.com/signup?plan=pro)', '[Explore the frameworks](http://localhost/#frameworks)'] as $n) assert_contains($n, $m);
+    assert_not_contains('Why teams like yours', $m, 'hidden section left out');
+    $hidden = with_state(['home/faq' => ['data' => [], 'visible' => false]], [], [], fn() => home_markdown_body());
+    assert_not_contains('Is my data private?', $hidden);
+});
+
+test('Markdown document: frontmatter, body, then the JSON-LD from the HTML page', function () {
+    $html = render_home();
+    $doc = with_state([], [], [], fn() => html_to_markdown_doc($html, home_markdown_body()));
+    assert_true(str_starts_with($doc, "---\ntitle: \"Principle Pitch: 72+ frameworks with an AI coach\"\ndescription: \""), 'frontmatter');
+    assert_contains("image: \"http://localhost/assets/img/og.png\"\n---\n\n# Make your next", $doc);
+    preg_match('/```json\n(.*)\n```\n$/s', $doc, $j);
+    assert_true(isset($j[1]) && is_array(json_decode($j[1], true)), 'json-ld block parses');
+    $page = with_state([], [], [], fn() => page_markdown_body(site_page('terms')));
+    assert_contains('[Privacy Policy](http://localhost/privacy)', $page, 'relative links made absolute');
+});
+
+test('llms-full.txt holds the homepage and every published page', function () {
+    $t = with_state([], [], ['accessibility' => ['published' => false]], fn() => llms_full_txt());
+    assert_true(str_starts_with($t, "# Principle Pitch\n\n> "), 'title then summary');
+    assert_same(1, preg_match_all('/^# /m', $t), 'one top-level heading');
+    foreach (['## Privacy Policy', '## Terms of Service', '## Cookie Policy', '#### Is my data private?'] as $n) assert_contains($n, $t);
+    assert_not_contains('## Accessibility Statement', $t);
+});
+
+test('Markdown URLs are routed and README.md stays blocked', function () {
+    $ht = file_get_contents(ROOT_DIR . '/.htaccess');
+    $allow = strpos($ht, 'RewriteRule ^(index|privacy|terms|cookies|accessibility)\.md$ index.php [L]'); $deny = strpos($ht, 'RewriteRule \.(sql|log|md|json|lock)$ - [F,L]');
+    assert_true($allow !== false && $deny !== false && $allow < $deny, 'page .md allowed before the .md deny rule');
+    assert_contains('(index|privacy|terms|cookies|accessibility)', file_get_contents(ROOT_DIR . '/dev-router.php'));
+    assert_same(array_keys(page_defaults()), ['privacy', 'terms', 'cookies', 'accessibility'], 'htaccess list matches the pages');
+    foreach (['wants_markdown()', "header('Vary: Accept')", "case '/llms-full.txt'", 'text/markdown'] as $n) assert_contains($n, file_get_contents(ROOT_DIR . '/index.php'));
+    assert_same(1, xp(render_home())->query('//link[@rel="alternate" and @type="text/markdown" and @href="/index.md"]')->length);
+    assert_same(1, xp(render_legal('privacy'))->query('//link[@rel="alternate" and @type="text/markdown" and @href="/privacy.md"]')->length);
 });

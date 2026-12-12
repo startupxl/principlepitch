@@ -33,10 +33,29 @@ if ($r) { q('UPDATE redirects SET hits=hits+1 WHERE id=?', [$r['id']]); header('
 
 send_headers();
 
-$slug = ltrim($path, '/');
+/* Markdown versions for AI agents: /index.md, /<page>.md, or Accept: text/markdown on the HTML URL */
+$md_url = str_ends_with($path, '.md');
+$base = $md_url ? ($path === '/index.md' ? '/' : substr($path, 0, -3)) : $path;
+$slug = ltrim($base, '/');
+$pg = ($slug !== '' && isset(page_defaults()[$slug])) ? site_page($slug) : null;
+if ($pg && !$pg['published']) $pg = null;
+$is_doc = $base === '/' || $pg;
+if ($is_doc) header('Vary: Accept');
+
+if ($is_doc && ($md_url || wants_markdown())) {
+    $GLOBALS['path'] = $path = $base;
+    ob_start();
+    $base === '/' ? render('home') : render_page($pg);
+    $html = ob_get_clean();
+    header('Content-Type: text/markdown; charset=utf-8');
+    if ($md_url) header('Link: <' . base_url() . ($base === '/' ? '/' : $base) . '>; rel="canonical"');
+    echo html_to_markdown_doc($html, $base === '/' ? home_markdown_body() : page_markdown_body($pg));
+    exit;
+}
+
 switch ($path) {
     case '/':
-        header('Link: ' . link_header());
+        header('Link: ' . link_header('/index.md'));
         render('home'); break;
     case '/thank-you':
         $robots = 'noindex,follow'; render('thank-you'); break;
@@ -49,12 +68,16 @@ switch ($path) {
     case '/llms.txt':
         header('Content-Type: text/plain; charset=utf-8');
         echo llms_txt(); break;
+    case '/llms-full.txt':
+        header('Content-Type: text/plain; charset=utf-8');
+        echo llms_full_txt(); break;
     default:
-        $pg = isset(page_defaults()[$slug]) ? site_page($slug) : null;
-        if ($pg && $pg['published']) {
-            header('Link: ' . link_header());
-            render('page', ['pg' => $pg, 'page_title' => $pg['title'] . ' — ' . setting('site_name', 'Principle Pitch'), 'page_desc' => $pg['desc']]);
-        } else not_found($path);
+        if ($pg && !$md_url) { header('Link: ' . link_header($path . '.md')); render_page($pg); }
+        else not_found($path);
+}
+
+function render_page(array $pg): void {
+    render('page', ['pg' => $pg, 'page_title' => $pg['title'] . ' — ' . setting('site_name', 'Principle Pitch'), 'page_desc' => $pg['desc']]);
 }
 
 function render(string $view, array $vars = []): void {

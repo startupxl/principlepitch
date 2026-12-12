@@ -1,0 +1,7 @@
+{
+  "name": "pp-a11y-scan",
+  "private": true,
+  "description": "axe-core WCAG 2.2 AA scan of the public pages, using the installed Google Chrome. Not part of the release zip.",
+  "scripts": { "scan": "node scan.js" },
+  "dependencies": { "@axe-core/playwright": "^4", "axe-core": "^4", "playwright-core": "^1" }
+}

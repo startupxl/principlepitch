@@ -128,6 +128,74 @@ We may update these terms. We'll change the date at the top, and we'll tell acco
 Questions about these terms: [hello@principlepitch.com](mailto:hello@principlepitch.com).
 MD,
         ],
+        'cookies' => [
+            'title' => 'Cookie Policy',
+            'nav'   => 'Cookie policy',
+            'desc'  => 'Which cookies and similar storage principlepitch.com uses, why, and how to change your choice. No analytics load until you click Accept.',
+            'body'  => <<<'MD'
+**In short:** This website sets no analytics cookies until you click **Accept** on the cookie banner. You can change your choice at any time with **Cookie preferences** at the bottom of every page.
+
+## What cookies are
+
+Cookies are small files a website stores in your browser. Similar technologies, such as your browser's local storage, work the same way. This policy covers both.
+
+## What we use on this website
+
+**Always on (needed for the site to work):**
+
+- **pp_consent** (local storage): remembers whether you accepted or rejected analytics, so we don't ask again on every page. Kept for 6 months.
+
+**Only if you click Accept (analytics):**
+
+- **Google Analytics** (cookies such as `_ga` and `_ga_…`, kept for up to 2 years): counts visits and shows which pages and buttons people use, so we can improve the site.
+- **Microsoft Clarity** (cookies such as `_clck`, kept for up to 1 year, and `_clsk`, kept for 1 day): shows how visitors scroll and click, through heatmaps and session recordings, so we can find what's confusing.
+
+These tools are run by Google and Microsoft, who process the data on our behalf. We use Google's consent mode, so Google Analytics stays switched off until you accept.
+
+**Site administrators only:** people who sign in to manage this website get a session cookie (`ppsid`) and, if they choose "remember this device", a sign-in cookie (`pp_trust`, 30 days). Visitors never get these.
+
+## The Principle Pitch app
+
+The app at app.principlepitch.com uses the cookies and storage it needs to sign you in and keep your session. See our [Privacy Policy](/privacy) for how we handle your data.
+
+## Changing your choice
+
+Use **Cookie preferences** at the bottom of any page to accept or reject analytics. You can also delete cookies and site data in your browser settings at any time.
+
+## Contact
+
+Questions: [hello@principlepitch.com](mailto:hello@principlepitch.com).
+MD,
+        ],
+        'accessibility' => [
+            'title' => 'Accessibility Statement',
+            'nav'   => 'Accessibility',
+            'desc'  => 'How we make principlepitch.com usable for everyone, the standard we aim for (WCAG 2.2 AA), and how to tell us about a barrier you find.',
+            'body'  => <<<'MD'
+**In short:** We want everyone to be able to use principlepitch.com. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. If something gets in your way, email [hello@principlepitch.com](mailto:hello@principlepitch.com) and we'll work on it.
+
+## What we do
+
+- Every page works with a keyboard, has a visible focus outline and a "Skip to content" link.
+- Pages use real headings, landmarks and labels, so screen readers can find their way around.
+- Text and buttons are designed to meet WCAG contrast levels.
+- If your device is set to reduce motion, the site's animations switch off.
+- Text can be zoomed to 200% without losing content.
+- We check pages with automated accessibility tests before each release.
+
+## Known limitations
+
+Automated tests can't catch everything. If you find a page or feature that's hard to use, please tell us.
+
+## The Principle Pitch app
+
+This statement covers this website. The app at app.principlepitch.com is a separate product; tell us about any barrier you meet there too.
+
+## Feedback
+
+Email [hello@principlepitch.com](mailto:hello@principlepitch.com) with the page address and what went wrong. If you need information from this site in another format, ask and we'll help.
+MD,
+        ],
     ];
 }
 
