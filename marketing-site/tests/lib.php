@@ -62,3 +62,18 @@ function css(): string {
 }
 
 function defs(): array { return json_decode((string)file_get_contents(APP_DIR . '/lib/defs.json'), true, 512, JSON_THROW_ON_ERROR); }
+
+/** Selectors of CSS rules whose declarations contain $decl (whitespace ignored). Skips @keyframes bodies. */
+function css_rules_with(string $decl): array {
+    $src = preg_replace('#/\*.*?\*/#s', '', css());
+    $src = preg_replace('/@keyframes[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/s', '', $src);
+    $needle = str_replace(' ', '', $decl);
+    $out = [];
+    preg_match_all('/([^{}]+)\{([^{}]*)\}/', $src, $m, PREG_SET_ORDER);
+    foreach ($m as [$all, $sel, $body]) {
+        if (str_contains(str_replace([' ', "\n"], '', $body), $needle)) {
+            foreach (explode(',', $sel) as $s) { $s = trim(preg_replace('/^@media[^{]*$/', '', trim($s))); if ($s !== '') $out[] = $s; }
+        }
+    }
+    return $out;
+}
