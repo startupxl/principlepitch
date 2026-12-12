@@ -40,5 +40,53 @@
     });
   }
 
+  /* ---------- framework picker: filter + FLIP reorder ---------- */
+  function initPicker() {
+    var root = d.getElementById('picker');
+    if (!root) return;
+    var chips = [].slice.call(root.querySelectorAll('.chip'));
+    var grid = root.querySelector('.picker-grid');
+    var live = root.querySelector('[aria-live]');
+    if (!chips.length || !grid) return;
+    var cards = [].slice.call(grid.children);   // original order, used as the tie-break
+
+    function select(chip, announce, focus) {
+      var g = chip.getAttribute('data-group');
+      chips.forEach(function (c) {
+        var on = c === chip;
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        c.tabIndex = on ? 0 : -1;
+      });
+      if (focus) chip.focus();
+      var first = {};
+      if (!reduce) cards.forEach(function (c, i) { var r = c.getBoundingClientRect(); first[i] = [r.left, r.top]; });
+      var match = function (c) { return (' ' + c.getAttribute('data-groups') + ' ').indexOf(' ' + g + ' ') > -1; };
+      cards.slice().sort(function (a, b) { return (match(b) - match(a)) || (cards.indexOf(a) - cards.indexOf(b)); })
+        .forEach(function (c) { grid.appendChild(c); c.classList.toggle('is-match', match(c)); c.classList.toggle('is-dim', !match(c)); });
+      if (!reduce && grid.animate) cards.forEach(function (c, i) {
+        var r = c.getBoundingClientRect(), dx = first[i][0] - r.left, dy = first[i][1] - r.top;
+        if (dx || dy) c.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.6,0,.2,1)' });
+      });
+      if (announce && live) live.textContent = chip.textContent + ': ' + chip.getAttribute('data-names');
+    }
+
+    chips.forEach(function (c, i) {
+      c.addEventListener('click', function () { select(c, true, false); if (w.PP && w.PP.track) w.PP.track('picker_select', { group: c.getAttribute('data-group') }); });
+      c.addEventListener('keydown', function (e) {
+        var k = e.key, n = chips.length, j = null;
+        if (k === 'ArrowRight' || k === 'ArrowDown') j = (i + 1) % n;
+        else if (k === 'ArrowLeft' || k === 'ArrowUp') j = (i - 1 + n) % n;
+        else if (k === 'Home') j = 0;
+        else if (k === 'End') j = n - 1;
+        if (j === null) return;
+        e.preventDefault();
+        select(chips[j], true, true);
+      });
+    });
+    var start = chips.filter(function (c) { return c.getAttribute('aria-pressed') === 'true'; })[0] || chips[0];
+    select(start, false, false);
+  }
+
   initDemo();
+  initPicker();
 })();

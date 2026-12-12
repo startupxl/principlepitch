@@ -90,6 +90,29 @@ $nw = count($words);
 </div></section>
 <?php endif; ?>
 
+<?php if ($S['picker'][1]): $b = $S['picker'][0]; [$sits, $cards] = picker_data($b['groups'] ?? []); if ($sits): ?>
+<section class="sec" id="picker"><div class="wrap">
+  <p class="eyebrow reveal"><?= h($b['eyebrow']) ?></p>
+  <h2 class="h2 reveal"><?= h($b['headline']) ?></h2>
+  <p class="lead reveal"><?= h($b['sub']) ?></p>
+  <div class="chips reveal" role="group" aria-label="What are you trying to do?">
+    <?php foreach ($sits as $i => $s): ?>
+    <button type="button" class="chip" aria-pressed="<?= $i === 0 ? 'true' : 'false' ?>" data-group="<?= h($s['slug']) ?>" data-names="<?= h(implode(', ', $s['names'])) ?>"><?= h($s['name']) ?></button>
+    <?php endforeach; ?>
+  </div>
+  <p class="sr-only" aria-live="polite" id="picker-live"></p>
+  <div class="picker-grid">
+    <?php foreach ($cards as $c): ?>
+    <article class="fw-card card" data-groups="<?= h(implode(' ', $c['groups'])) ?>">
+      <p class="fw-tags"><?php foreach ($c['labels'] as $l): ?><span><?= h($l) ?></span><?php endforeach; ?></p>
+      <h3><?= h($c['name']) ?></h3>
+      <?php if ($c['why'] !== ''): ?><p><?= h($c['why']) ?></p><?php endif; ?>
+    </article>
+    <?php endforeach; ?>
+  </div>
+</div></section>
+<?php endif; endif; ?>
+
 <?php if ($S['how'][1]): $b = $S['how'][0]; ?>
 <section class="sec sec--soft" id="how"><div class="wrap">
   <p class="eyebrow reveal"><?= h($b['eyebrow']) ?></p>
