@@ -87,6 +87,62 @@
     select(start, false, false);
   }
 
+  /* ---------- coach chat: bubbles appear one by one, once ---------- */
+  function initChat() {
+    var chat = d.querySelector('[data-chat]');
+    if (!chat) return;
+    var bubbles = [].slice.call(chat.querySelectorAll('.bubble'));
+    var typing = chat.querySelector('.typing');
+    if (reduce || !bubbles.length) { chat.classList.add('is-done'); return; }
+    onceVisible(chat, 0.4, function () {
+      var i = 0;
+      (function next() {
+        if (i >= bubbles.length) { if (typing) typing.classList.remove('is-on'); chat.classList.add('is-done'); return; }
+        var b = bubbles[i++], bot = b.classList.contains('bubble--bot');
+        if (bot && typing) {
+          b.parentNode.insertBefore(typing, b);
+          typing.classList.add('is-on');
+          w.setTimeout(function () { typing.classList.remove('is-on'); b.classList.add('is-shown'); w.setTimeout(next, 500); }, 600);
+        } else { b.classList.add('is-shown'); w.setTimeout(next, 700); }
+      })();
+    });
+  }
+
+  /* ---------- pricing: monthly / annual toggle ---------- */
+  function initPricing() {
+    var root = d.getElementById('pricing');
+    var group = root && root.querySelector('.billing');
+    if (!group) return;
+    var btns = [].slice.call(group.querySelectorAll('button'));
+    var prices = [].slice.call(root.querySelectorAll('.price'));
+    var ctas = [].slice.call(root.querySelectorAll('.plan-cta'));
+    ctas.forEach(function (a) { a.setAttribute('data-href', a.getAttribute('href')); });
+
+    function withAnnual(href) {
+      if (/^(mailto:|tel:|#)/.test(href)) return href;
+      var hash = '', k = href.indexOf('#');
+      if (k > -1) { hash = href.slice(k); href = href.slice(0, k); }
+      return href + (href.indexOf('?') > -1 ? '&' : '?') + 'billing=annual' + hash;
+    }
+    function set(annual) {
+      btns.forEach(function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-billing') === 'annual') === annual ? 'true' : 'false'); });
+      prices.forEach(function (p) {
+        var txt = annual ? (p.getAttribute('data-annual') || p.getAttribute('data-monthly')) : p.getAttribute('data-monthly');
+        var note = p.closest('.plan').querySelector('.annual-note');
+        var swap = function () {
+          p.textContent = txt;
+          if (note) { var n = annual && p.hasAttribute('data-annual') ? note.getAttribute('data-note') : ''; note.textContent = n; note.hidden = !n; }
+          p.classList.remove('is-swapping');
+        };
+        if (reduce) swap(); else { p.classList.add('is-swapping'); w.setTimeout(swap, 200); }
+      });
+      ctas.forEach(function (a) { var h = a.getAttribute('data-href'); a.setAttribute('href', annual ? withAnnual(h) : h); });
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { set(b.getAttribute('data-billing') === 'annual'); }); });
+  }
+
   initDemo();
   initPicker();
+  initChat();
+  initPricing();
 })();

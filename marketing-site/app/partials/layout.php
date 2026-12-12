@@ -8,7 +8,7 @@ $graph = [
   ['@type' => 'Organization', '@id' => $url . '/#org', 'name' => $site, 'url' => $url, 'logo' => $url . '/assets/img/icon-512.png', 'sameAs' => $sameAs],
   ['@type' => 'WebSite', '@id' => $url . '/#site', 'url' => $url, 'name' => $site, 'publisher' => ['@id' => $url . '/#org']],
   ['@type' => 'SoftwareApplication', 'name' => $site, 'applicationCategory' => 'BusinessApplication', 'operatingSystem' => 'Web', 'url' => $url,
-   'offers' => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD']],
+   'offers' => !empty($offers_ld) ? $offers_ld : ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD']],
 ];
 if (!empty($faq_ld)) $graph[] = $faq_ld;
 $nav = [['#frameworks','Frameworks'],['#coach','AI Coach'],['#how','How It Works'],['#pricing','Pricing'],['#faq','FAQ']];
