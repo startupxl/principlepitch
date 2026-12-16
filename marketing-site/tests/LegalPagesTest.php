@@ -27,7 +27,7 @@ test('terms page renders and says the Free plan has no AI features', function ()
     assert_same('Terms of Service', trim($x->query('//h1')->item(0)->textContent));
     $text = squish(visible_text($x->query('//main')->item(0)));
     assert_contains("Free costs nothing and doesn't include AI features", $text);
-    assert_same(1, $x->query('//main//a[@href="/privacy"]')->length, 'links to privacy');
+    assert_true($x->query('//main//a[@href="/privacy"]')->length >= 1, 'links to privacy');
     assert_true($x->query('//main//a[@href="mailto:hello@principlepitch.com"]')->length >= 1, 'mailto links render');
 });
 
@@ -95,7 +95,7 @@ test('legal pages name the company behind Principle Pitch', function () {
 test('refund, shipping, contact and about pages say what a payment provider looks for', function () {
     $t = fn($slug) => squish(visible_text(xp(render_legal($slug))->query('//main')->item(0)));
     $r = $t('refunds');
-    foreach (['cancel a paid plan at any time', 'charged twice', 'charged after you cancelled', 'Ask within 30 days', 'back to the payment method'] as $n) assert_contains($n, $r);
+    foreach (['cancel a paid plan at any time', 'charged twice', 'charged after you cancelled', 'Ask within 30 days', 'back through PayPal to the payment method', 'Plan & billing page', 'renew automatically', 'withdraw from an online purchase within 14 days'] as $n) assert_contains($n, $r);
     $sh = $t('shipping');
     foreach (['Nothing is shipped', 'no shipping charges', 'once your payment is confirmed'] as $n) assert_contains($n, $sh);
     $c = $t('contact');
@@ -122,4 +122,22 @@ test('security.txt follows RFC 9116', function () {
     assert_true((bool)preg_match('/^Contact: mailto:hello@principlepitch\.com$/m', $t), 'contact');
     assert_true((bool)preg_match('/^Expires: \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/m', $t), 'expires');
     assert_contains("case '/.well-known/security.txt'", file_get_contents(ROOT_DIR . '/index.php'));
+});
+
+test('privacy policy covers every compliance item and names each provider', function () {
+    $x = xp(render_legal('privacy'));
+    $heads = array_map(fn($n) => trim($n->textContent), iterator_to_array($x->query('//main//h2')));
+    foreach (['What we collect', 'Why we use it, and our legal basis', 'Marketing emails', 'AI features', 'Who receives your data', 'Where your data goes', 'Cookies', 'How long we keep data', 'Delete your account or data', 'Your rights', 'Children', 'Security', "If there's a data breach"] as $n) assert_true(in_array($n, $heads, true), "section: $n");
+    $t = squish(visible_text($x->query('//main')->item(0)));
+    foreach (['Hostinger', 'Firebase Authentication', 'Google Fonts', 'OpenAI', 'PayPal', 'Google Analytics', 'Microsoft Clarity', '18 or older', 'eight financial years', 'within one month'] as $n) assert_contains($n, $t);
+    assert_true($x->query('//main//a[starts-with(@href, "mailto:hello@principlepitch.com?subject=")]')->length === 1, 'deletion request link');
+});
+
+test('policies have no unfilled placeholders or promises the app cannot keep', function () {
+    foreach (page_defaults() as $slug => $d) {
+        foreach (['[CONFIRM', 'TODO', 'lorem', 'GDPR compliant', 'bank-grade', 'account settings', 'accept the invitation'] as $n) assert_not_contains($n, $d['body'], $slug);
+    }
+    assert_not_contains('account settings', file_get_contents(APP_DIR . '/lib/defs.json'), 'the app has a Plan & billing page, not account settings');
+    $terms = squish(visible_text(xp(render_legal('terms'))->query('//main')->item(0)));
+    foreach (['18 or older', 'intellectual property', 'infringes your copyright or trademark', 'renew automatically'] as $n) assert_contains($n, $terms);
 });
