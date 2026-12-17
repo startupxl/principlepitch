@@ -1,7 +1,8 @@
 <?php
 /** Simple page (Privacy Policy, Terms). $pg comes from site_page(); the body is safe Markdown (md() escapes first). */
+$ld_type = ['about' => 'AboutPage', 'contact' => 'ContactPage'][$pg['slug']] ?? 'WebPage';
 $extra_ld = [
-  ['@type' => 'WebPage', '@id' => base_url() . '/' . $pg['slug'] . '#page', 'url' => base_url() . '/' . $pg['slug'], 'name' => $pg['title'], 'description' => $pg['desc'], 'dateModified' => $pg['updated'], 'isPartOf' => ['@id' => base_url() . '/#site']],
+  ['@type' => $ld_type, '@id' => base_url() . '/' . $pg['slug'] . '#page', 'url' => base_url() . '/' . $pg['slug'], 'name' => $pg['title'], 'description' => $pg['desc'], 'dateModified' => $pg['updated'], 'isPartOf' => ['@id' => base_url() . '/#site']] + ($ld_type !== 'WebPage' ? ['mainEntity' => ['@id' => base_url() . '/#org']] : []),
   ['@type' => 'BreadcrumbList', 'itemListElement' => [
     ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => base_url() . '/'],
     ['@type' => 'ListItem', 'position' => 2, 'name' => $pg['title'], 'item' => base_url() . '/' . $pg['slug']],

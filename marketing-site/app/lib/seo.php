@@ -72,6 +72,8 @@ function llms_txt(): string {
 
     $out .= "## App\n\n- [Sign up](https://app.principlepitch.com/signup): create an account. The Free plan needs no card.\n- [Log in](https://app.principlepitch.com/login)\n\n";
 
+    $out .= "## For AI agents\n\n- [MCP endpoint]($u/mcp): read-only tools to find a framework, check plans and prices, and read any page. No sign-in.\n- [MCP server card]($u/mcp/server-card)\n\n";
+
     $opt = ["- [Full text of the site]($u/llms-full.txt): the homepage and every policy page as one Markdown document.",
             "- [Homepage as Markdown]($u/index.md)"];
     foreach (published_pages() as $p) $opt[] = "- [{$p['title']}]($u/{$p['slug']}.md): " . $one($p['desc']);

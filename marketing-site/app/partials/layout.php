@@ -1,5 +1,5 @@
 <?php
-require_once APP_DIR . '/lib/pages.php';
+require_once APP_DIR . '/lib/mcp.php';
 $site = setting('site_name', 'Principle Pitch');
 $url = base_url();
 $canon = $url . ($path === '/' ? '/' : $path);
@@ -7,14 +7,17 @@ $og = (string)setting('og_image', '/assets/img/og.png');
 if (str_starts_with($og, '/')) $og = $url . $og;
 $sameAs = array_values(array_filter((array)setting('socials', [])));
 $co = company();
+[$org_hero] = block('home', 'hero');
+$org_desc = trim(preg_replace('/\s+/', ' ', (string)$org_hero['sub']));
 $graph = [
   ['@type' => 'Organization', '@id' => $url . '/#org', 'name' => $site, 'url' => $url, 'logo' => ['@type' => 'ImageObject', 'url' => $url . '/assets/img/icon-512.png', 'width' => 512, 'height' => 512],
-   'email' => 'hello@principlepitch.com', 'sameAs' => $sameAs,
+   'description' => $org_desc, 'email' => 'hello@principlepitch.com',
    'contactPoint' => [['@type' => 'ContactPoint', 'contactType' => 'customer support', 'email' => 'hello@principlepitch.com', 'availableLanguage' => 'English'],
                       ['@type' => 'ContactPoint', 'contactType' => 'sales', 'email' => 'sales@principlepitch.com', 'availableLanguage' => 'English']]]
+   + ($sameAs ? ['sameAs' => $sameAs] : [])
    + ($co['name'] !== '' ? ['parentOrganization' => array_filter(['@type' => 'Organization', 'name' => $co['name'], 'legalName' => $co['name'], 'url' => $co['url'] ?: null, 'identifier' => $co['cin'] ?: null, 'address' => ['@type' => 'PostalAddress', 'addressCountry' => 'IN']])] : []),
   ['@type' => 'WebSite', '@id' => $url . '/#site', 'url' => $url, 'name' => $site, 'publisher' => ['@id' => $url . '/#org']],
-  ['@type' => 'SoftwareApplication', 'name' => $site, 'applicationCategory' => 'BusinessApplication', 'operatingSystem' => 'Web', 'url' => $url,
+  ['@type' => 'SoftwareApplication', '@id' => $url . '/#app', 'name' => $site, 'description' => $org_desc, 'publisher' => ['@id' => $url . '/#org'], 'applicationCategory' => 'BusinessApplication', 'operatingSystem' => 'Web', 'url' => $url,
    'offers' => !empty($offers_ld) ? $offers_ld : ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'USD']],
 ];
 if (!empty($faq_ld)) $graph[] = $faq_ld;
@@ -80,6 +83,8 @@ $nav = [['#frameworks','Frameworks'],['#coach','AI Coach'],['#how','How It Works
 </div>
 <script nonce="<?= nonce() ?>">window.PP={ga:<?= json_encode((string)setting('ga4_id', '')) ?>,clarity:<?= json_encode((string)setting('clarity_id', '')) ?>,nonce:<?= json_encode(nonce()) ?>};window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});</script>
 <script src="<?= asset('assets/js/site.js') ?>" defer></script>
+<script type="application/json" id="pp-webmcp" nonce="<?= nonce() ?>"><?= json_encode(webmcp_data(), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+<script src="<?= asset('assets/js/webmcp.js') ?>" defer></script>
 <?php foreach (($extra_js ?? []) as $js): ?><script src="<?= asset($js) ?>" defer></script>
 <?php endforeach; ?>
 </body>

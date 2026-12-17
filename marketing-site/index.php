@@ -3,6 +3,7 @@ declare(strict_types=1);
 require __DIR__ . '/app/lib/core.php';
 require __DIR__ . '/app/lib/blocks.php';
 require __DIR__ . '/app/lib/seo.php';
+require __DIR__ . '/app/lib/mcp.php';
 
 if (!is_file(APP_DIR . '/storage/installed.lock')) {
     if (is_file(__DIR__ . '/install.php')) { header('Location: /install.php'); exit; }
@@ -71,6 +72,14 @@ switch ($path) {
     case '/.well-known/security.txt':
         header('Content-Type: text/plain; charset=utf-8');
         echo security_txt(); break;
+    case '/mcp':
+        mcp_serve(); break;
+    case '/mcp/server-card':
+        send_public_json(mcp_server_card(), 'application/mcp-server-card+json'); break;
+    case '/.well-known/mcp/server-card.json':
+        send_public_json(mcp_server_card_wellknown(), 'application/json'); break;
+    case '/.well-known/ai-catalog.json':
+        send_public_json(ai_catalog(), 'application/ai-catalog+json'); break;
     case '/llms-full.txt':
         header('Content-Type: text/plain; charset=utf-8');
         echo llms_full_txt(); break;

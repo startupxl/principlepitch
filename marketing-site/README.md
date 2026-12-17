@@ -21,7 +21,9 @@ It writes `Claude outputs/principlepitch-com-YYYY-MM-DD.zip` and refuses to run 
    Make sure SSL is on for the domain (hPanel → Security → SSL) before you install.
 2. hPanel → File Manager → `public_html`: **delete the old static site first** (the old `index.html` and its asset files, plus any old
    `robots.txt`, `sitemap.xml` or `llms.txt`), so the old page and its outdated claims aren't left reachable and old files don't
-   shadow the generated ones. Then upload the zip and extract it there (so `index.php` sits directly in `public_html`).
+   shadow the generated ones. Then upload the **zip itself** and extract it there (so `index.php` sits directly in `public_html`).
+   Don't upload the unzipped files: Finder and File Manager hide `.htaccess`, so it gets left behind, and then only the homepage and
+   `/admin/` work. Every other address shows Hostinger's own 404.
 3. **Straight away**, visit `https://principlepitch.com/install.php`, enter the database details and create your admin account.
    Until you do, anyone who finds the installer could run it, so don't leave a gap between extracting and installing.
    The installer writes `app/config.php` and locks itself; it can't be run again.
@@ -39,7 +41,7 @@ It writes `Claude outputs/principlepitch-com-YYYY-MM-DD.zip` and refuses to run 
    Delivery, Cookie Policy, Accessibility Statement, Credits & licences). The policy text is a plain-language draft, not legal advice:
    have a lawyer review it, especially the refund policy, then edit and save. They're always linked in the footer.
 8. Delete `install.php` in File Manager (it's locked anyway, but there's no reason to keep it).
-9. Check it's live: open the homepage, `/privacy`, `/robots.txt`, `/sitemap.xml` and `/llms.txt`, and `/health` (should say `"status":"ok"`).
+9. Check it's live: open the homepage, `/privacy`, `/robots.txt`, `/sitemap.xml`, `/llms.txt` and `/mcp/server-card`, and `/health` (should say `"status":"ok"`).
 
 ## Editing content
 
@@ -69,6 +71,21 @@ Things to know:
 - `/robots.txt`, `/sitemap.xml`, `/llms.txt` and `/llms-full.txt` are generated from the live content, so they update by themselves.
   AI agents can also get any page as Markdown (`/index.md`, `/privacy.md`, … or by asking for `text/markdown`).
   After uploading, make sure no old static `robots.txt`, `sitemap.xml` or `llms.txt` file is left in `public_html`: it would be served instead.
+
+## Tools for AI agents
+
+- `POST /mcp` is a small MCP server with three read-only tools: `find_frameworks`, `get_pricing` and `read_page`. It answers from the live
+  homepage sections and pages, needs no sign-in, stores nothing and can't reach app accounts. Hide the picker or pricing section and its tool goes too.
+- `/mcp/server-card`, `/.well-known/mcp/server-card.json` and `/.well-known/ai-catalog.json` tell agents the server exists.
+- The same tools, plus `open_signup` (opens the sign-up page for a plan, nothing more), are registered in browsers that support WebMCP
+  (`assets/js/webmcp.js`). Both standards are young, so recheck them now and then: SEP-2127 for the card, the W3C WebMCP draft for the browser part.
+- The code is in `app/lib/mcp.php`. Raise `MCP_VERSION` when a tool changes.
+
+## If pages show "not found"
+
+If the homepage works but `/about` or `/robots.txt` shows Hostinger's 404, the `.htaccess` file is missing or was replaced. Admin → Dashboard
+shows a warning with a button that writes the correct one (it keeps a backup and any lines your host added). `app/htaccess.txt` is the spare copy:
+after editing `.htaccess`, run `cp .htaccess app/htaccess.txt` (a test checks they match).
 
 ## Updating the site later
 
